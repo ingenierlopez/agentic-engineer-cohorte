@@ -3,8 +3,8 @@
 > Plantilla inicial. En la **clase 2** la completas con tu producto y la vas mejorando en cada clase.
 
 ## Producto
-- Nombre: _(tu producto)_
-- En una frase: _(qué problema resuelve y para quién)_
+- Nombre: Turnos
+- En una frase: Evita que se crucen los horarios de las citas que hoy se agendan por WhatsApp, para dueños de peluquerías y consultorios pequeños (1 a 3 empleados): el cliente reserva un horario libre desde un enlace y el dueño ve su agenda del día.
 - Fuentes de verdad, en este orden: `docs/ficha-idea.md` → `docs/prd.md` → `specs/` → `docs/adr/`.
 
 ## Cómo trabajamos
