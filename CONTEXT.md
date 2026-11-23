@@ -29,6 +29,11 @@ Por defecto: Next.js + TypeScript, Vitest, Playwright, GitHub Actions, Docker, T
 
 Entradas nuevas **arriba**. No se reescriben las anteriores.
 
+### Clase 3 · Tu PRD con IA · 2026-11-22
+- Entregable: `docs/prd.md` con 7 secciones y 5 Must (PR #3), 5 historias con criterios Gherkin en `docs/historias/` y revisión de la spec con nota C en `docs/spec-review.md`.
+- Decisiones: el acceso de Laura entra como Must; máximo 5 Must, por eso "ver horarios libres" y "reservar" se fusionaron en HU-003.
+- Pendiente: reglas de negocio abiertas (descanso entre citas, anticipación mínima, método de acceso de Laura, seguridad del enlace de cancelación, reservas simultáneas) y el laboratorio del crítico del PRD.
+
 ### Clase 2 · Tu entorno y tu producto · 2026-11-22
 - Entregable: entorno verificado (`gh` autenticado como `ingenierlopez`) y `docs/ficha-idea.md` con 6 secciones, commit `fb0ca4f` en `clase-02-entorno-producto`.
 - Pendiente: ese commit aún no está en `main` (solo tiene `49accc8`); `turnos-ensayo/` sigue sin versionar.
