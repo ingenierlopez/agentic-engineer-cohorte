@@ -21,3 +21,6 @@ playwright-report/
 # Sistema
 .DS_Store
 Thumbs.db
+
+# Copia de ensayo local
+turnos-ensayo/
