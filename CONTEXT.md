@@ -29,6 +29,11 @@ Por defecto: Next.js + TypeScript, Vitest, Playwright, GitHub Actions, Docker, T
 
 Entradas nuevas **arriba**. No se reescriben las anteriores.
 
+### Clase 2 · Tu entorno y tu producto · 2026-11-22
+- Entregable: entorno verificado (`gh` autenticado como `ingenierlopez`) y `docs/ficha-idea.md` con 6 secciones, commit `fb0ca4f` en `clase-02-entorno-producto`.
+- Pendiente: ese commit aún no está en `main` (solo tiene `49accc8`); `turnos-ensayo/` sigue sin versionar.
+- Siguiente paso: abrir el PR de la rama a `main` para que lo fusiones tú y seguir con el PRD.
+
 ```
 ### Clase N · Título · AAAA-MM-DD
 - Entregable: …
