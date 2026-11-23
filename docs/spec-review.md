@@ -1,25 +1,25 @@
-# Revisión de spec: Turnos
+# Revisión de spec: Turnos (PRD)
 
-Fecha: 2026-11-22 · Skill: `referencia/harness/agents/SKILL_Evaluate.md`
+Fecha: 2026-11-22 · Skill: `referencia/harness/agents/SKILL_Evaluate.md` · Versión evaluada: `docs/prd.md` en el commit `e8b9eb3`.
+
+La revisión anterior evaluaba solo la ficha de idea (nota D). Quedó en el historial de git.
 
 ## Artefactos encontrados
 
-- `docs/ficha-idea.md` (6 secciones).
-- **No existen:** `docs/prd.md`, `specs/`, `docs/adr/`, `AGENTS.md`, `design.md`.
-
-La única fuente evaluable es la ficha de idea. Lo que falta se registra como vacío; no se reconstruye.
+- `docs/ficha-idea.md` y `docs/prd.md`.
+- **No existen:** `specs/`, `docs/adr/`, `AGENTS.md`, `design.md`.
 
 ## 1. Olas
 
 | Ola | Nota | Justificación |
 |---|---|---|
-| MVP Turnos (reserva por enlace + agenda del día) | **D** | Hay problema, usuario y métrica, pero no hay PRD, reglas de negocio ni requisitos verificables. |
+| MVP Turnos (5 Must, 4 bloques) | **C** | El alcance es concreto y tiene fuera de alcance explícito, pero faltan críticos: reglas de negocio, aceptación observable, casos de prueba y arquitectura. |
 
-Solo hay una ola: todavía no existen unidades de trabajo separadas.
+Es C y no D porque las capacidades de `docs/prd.md` §5 son concretas y de ellas se pueden derivar criterios de aceptación. Los 4 bloques de construcción todavía no son unidades de trabajo con su propia spec, así que se evalúa una sola ola.
 
 ## 2. Recomendación
 
-No planificar. Volver a la definición: **clase 3 (PRD)** y **clase 4 (spec y arquitectura)**. Cuando exista el PRD con reglas y criterios de aceptación, volver a evaluar. Se espera pasar a C o B.
+No planificar todavía. Resolver los vacíos críticos en la **clase 4 (spec y arquitectura)**: reglas de negocio, criterios de aceptación con casos de prueba y arquitectura mínima. Después volver a evaluar. Con eso se espera llegar a B o A.
 
 ## 3. Evaluación por lente
 
@@ -29,46 +29,47 @@ No planificar. Volver a la definición: **clase 3 (PRD)** y **clase 4 (spec y ar
 
 | Criterio | Estado | Evidencia | Corrección mínima |
 |---|---|---|---|
-| P1 (*) Problema y usuario | Cumple | `docs/ficha-idea.md` §1 y §2 | Validar el supuesto con 2 o 3 negocios (ya anotado en §2). |
-| P2 (*) Alcance | **Falta** | §4: solo dos frases ("reservar desde un enlace", "ver agenda del día") | Listar capacidades concretas en el PRD: servicios y duración, horarios por empleado, reserva, cancelación, vista diaria. Exige decisiones de producto. |
-| P3 (*) Fuera de alcance | Cumple | §6: pagos, CRM, facturación, marketing, inventario | Aclarar si recordatorios y cancelaciones entran (§3 menciona "citas olvidadas" como dolor, pero no como capacidad). |
-| P4 (*) Reglas de negocio | **Falta** | No hay reglas en ningún archivo | Definir reglas identificables: qué es "horario libre", duración, descanso entre citas, anticipación mínima, quién puede cancelar. |
-| P5 Criterio de éxito | Parcial | §5: 80 %, 60 días, 5 negocios, línea base | Definir qué cuenta como "sin intervención manual" y cómo se mide. |
-| P6 Decisiones pendientes | Parcial | Hay supuestos sueltos en §2 y §3, sin lista de preguntas abiertas | Reunirlos en una sección "Preguntas abiertas" del PRD. |
+| P1 (*) Problema y usuario | Cumple | `docs/prd.md` §2 y §3 (Laura y Ana, con objetivo y dolor) | Validar con 2 o 3 negocios (S1, §7). |
+| P2 (*) Alcance | Cumple | §5: 5 Must como capacidades concretas, con bloques de construcción | Ninguna. |
+| P3 (*) Fuera de alcance | Cumple | §6: cada punto con su porqué | Ninguna. |
+| P4 (*) Reglas de negocio | **Falta** | Solo aparecen como preguntas abiertas en §7 (horario libre, enlace de cancelación, datos personales, reservas simultáneas) | Definir reglas identificables (BR-01…): descanso entre citas, anticipación mínima, asignación de la primera empleada libre, cancelación. Exige decisiones de producto. |
+| P5 Criterio de éxito | Cumple | §4: 80 %, 60 días, 5 negocios, fórmula y definición de intervención manual | La línea base es un supuesto (S2); confirmarla con el registro de 2 semanas. |
+| P6 Decisiones pendientes | Cumple | §7, "Preguntas abiertas" | Asignar responsable y fecha a cada una. |
 
 ### TDD
 
 | Criterio | Estado | Evidencia | Corrección mínima |
 |---|---|---|---|
-| T1 (*) Aceptación observable | **Falta** | No hay requisitos con resultado observable | Un criterio por capacidad (dado / cuando / entonces). |
-| T2 (*) Casos de prueba | **Falta** | Ninguno | Incluir al menos: cruce de horarios, dos clientes al mismo hueco, horario fuera de atención. |
-| T3 Runner y comando | Parcial | `CONTEXT.md` línea 26 nombra Vitest y Playwright por defecto; no hay comando ni ubicación | Escribir el comando y la carpeta cuando exista el código. |
-| T4 Declaración TDD | N/A | El equipo no ha declarado TDD | No imponerlo. |
+| T1 (*) Aceptación observable | **Falta** | Ningún requisito de §5 trae un resultado observable | Un criterio por Must (dado, cuando, entonces). |
+| T2 (*) Casos de prueba | **Falta** | No hay entradas ni resultados esperados | Incluir al menos: cruce de horarios, dos clientes al mismo hueco, reserva fuera del horario de atención, cancelar una cita ya cancelada. |
+| T3 Runner y comando | Parcial | `CONTEXT.md` línea 26: Vitest y Playwright por defecto, sin comando ni ubicación | Escribir comando y carpeta cuando exista el código. |
+| T4 Declaración TDD | N/A | El equipo no la ha declarado | No imponerla. |
 
 ### Diseño
 
 | Criterio | Estado | Evidencia | Corrección mínima |
 |---|---|---|---|
-| D1 (*) Arquitectura | **Falta** | Ninguna (solo stack por defecto en `CONTEXT.md`) | Spec de clase 4: componentes, modelo de datos (negocio, empleado, servicio, cita) y ADR. |
-| D2 Contratos | Falta | Ninguno | Definir la API de disponibilidad y de reserva. |
-| D3 design.md | Falta | No existe; el producto tiene interfaz (enlace de reserva y agenda) | Crear un `design.md` mínimo. |
-| D4 Restricciones | Falta | No hay nada sobre datos personales (nombre y teléfono del cliente), concurrencia ni zona horaria | Declararlas en el PRD. |
+| D1 (*) Arquitectura | **Falta** | Solo el stack por defecto en `CONTEXT.md` | Componentes y modelo de datos (negocio, empleada, servicio, cita) y un ADR. |
+| D2 Contratos | Falta | Ninguno | API de disponibilidad, reserva y cancelación. |
+| D3 design.md | Falta | No existe; el producto tiene interfaz (enlace de reserva y agenda) | `design.md` mínimo para las pantallas de los 5 Must. |
+| D4 Restricciones | Falta | Solo aparecen como preguntas abiertas en §7 (datos personales) | Declarar seguridad del acceso de Laura y del enlace de cancelación, datos personales, concurrencia y zona horaria. |
 
 ## 4. Coherencia entre artefactos
 
-- `CLAUDE.md` declara como fuentes de verdad `docs/prd.md`, `specs/` y `docs/adr/`. Ninguna existe todavía.
-- `CONTEXT.md` (tabla "Estado actual") está desactualizado: producto y fecha siguen como marcadores, y el siguiente paso dice "Completar la ficha de la idea", que ya existe.
-- `turnos-ensayo/` (sin versionar) parece una copia del repositorio de la cohorte, con su propio `.git`. Verificar si es intencional.
-- Dependencias a verificar: la ficha no da por hecho ningún servicio externo. Si se piensa notificar por WhatsApp, eso no está dicho y habría que verificar el proveedor y sus condiciones.
+- `CLAUDE.md` declara como fuentes de verdad `specs/` y `docs/adr/`, que no existen todavía.
+- `CONTEXT.md` (tabla "Estado actual") sigue desactualizado: producto y fecha como marcadores, y el siguiente paso apunta a la ficha, que ya existe.
+- Dependencias a verificar: ninguna externa, porque los recordatorios quedaron fuera. Si vuelven, verificar el proveedor de mensajes.
+- La métrica cuenta como intervención que Laura cree una cita (§4), pero crearlas a mano es un Should (§5, fila 7). Mientras no exista, las citas por teléfono o presencial quedan fuera del sistema y la línea base no se registra en la herramienta.
+- `docs/presentaciones/clase-02-teoria.pptx` aparece modificado en el árbol de trabajo. No forma parte de esta revisión.
 
 ## 5. Los tres vacíos más graves
 
-1. **No hay reglas de negocio (P4).** Sin la definición de "horario libre" no se puede implementar el núcleo del producto: evitar cruces.
-2. **No hay requisitos verificables ni casos de prueba (T1, T2).** El agente no tendría cómo saber cuándo terminó.
-3. **No hay arquitectura ni modelo de datos (D1, D4).** Falta decidir cómo se garantiza que dos reservas no ocupen el mismo hueco y cómo se tratan los datos de los clientes.
+1. **Sin reglas de negocio de disponibilidad (P4).** Sin definir qué es un "horario libre" no se puede implementar el núcleo del producto.
+2. **Sin criterios de aceptación ni casos de prueba (T1, T2).** El agente no sabría cuándo terminó cada Must.
+3. **Sin arquitectura ni restricciones (D1, D4).** Falta decidir cómo se evita que dos reservas ocupen el mismo hueco y cómo se protegen el acceso de Laura y el enlace de cancelación.
 
 ## 6. Supuestos propuestos
 
-Ninguno aplicable: no hay parciales críticos que se puedan cerrar con un supuesto. P2 y P4 exigen decisiones de producto.
+Ninguno para los críticos: cerrarlos exige decisiones de producto y diseño, así que cuentan como **Falta**.
 
-Para P5 (no crítico), se propone el supuesto de que "sin intervención manual" significa que el dueño no escribe ni edita nada en la reserva. **Pendiente de aprobación.**
+Para T3 (no crítico): asumir Vitest como runner. **Pendiente de aprobación.** Confirmar el comando en la spec.
