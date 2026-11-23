@@ -19,13 +19,16 @@
 ```gherkin
 Escenario: Laura entra a su cuenta
   Dado que Laura es la dueña de la peluquería
-  Cuando se identifica con su acceso
-  Entonces ve su agenda y su configuración
+  Y existe un turno de Ana el 2 de diciembre a las 10:00 con "Marta"
+  Cuando Laura se identifica con su acceso
+  Entonces ve la agenda del 2 de diciembre con el turno de Ana a las 10:00
+  Y puede abrir la configuración del negocio
 
 Escenario: Una persona sin acceso intenta ver la agenda
-  Dado que Ana no tiene acceso de dueña
-  Cuando abre la dirección de la agenda del día
-  Entonces no ve ninguna cita
+  Dado que existe un turno de Luis el 2 de diciembre a las 09:30 con "Sofía"
+  Y Ana no tiene acceso de dueña
+  Cuando Ana abre la dirección de la agenda del 2 de diciembre
+  Entonces no ve el turno de Luis de las 09:30
   Y se le pide identificarse
 ```
 
