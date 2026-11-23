@@ -19,4 +19,18 @@
 
 ## Criterios de aceptación
 
-Pendiente: paso 4 de la clase 3.
+```gherkin
+Escenario: Configurar horario, servicio y empleadas
+  Dado que Laura ya entró a su cuenta
+  Cuando configura el horario de atención de 09:00 a 18:00
+  Y crea el servicio "Corte" con duración de 30 minutos
+  Y agrega las empleadas "Marta" y "Sofía"
+  Entonces el enlace de reserva del negocio ofrece "Corte" con "Marta" y "Sofía"
+  Y solo muestra horarios entre las 09:00 y las 18:00
+
+Escenario: Servicio sin duración
+  Dado que Laura ya entró a su cuenta
+  Cuando intenta crear el servicio "Tinte" sin indicar su duración
+  Entonces el servicio no se guarda
+  Y se muestra el mensaje "Indica la duración del servicio"
+```

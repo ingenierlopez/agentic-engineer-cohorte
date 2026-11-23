@@ -17,4 +17,24 @@
 
 ## Criterios de aceptación
 
-Pendiente: paso 4 de la clase 3.
+```gherkin
+Escenario: Ver la agenda del día de todas las empleadas
+  Dado que Laura ya entró a su cuenta
+  Y "Marta" tiene un turno de "Corte" el 2 de diciembre a las 10:00 con Ana
+  Y "Sofía" tiene un turno de "Corte" el 2 de diciembre a las 09:30 con Luis
+  Cuando Laura abre la agenda del 2 de diciembre
+  Entonces ve primero el turno de las 09:30 de Sofía con Luis
+  Y después el turno de las 10:00 de Marta con Ana
+
+Escenario: Un turno cancelado no aparece en la agenda
+  Dado que Laura ya entró a su cuenta
+  Y Ana canceló su turno del 2 de diciembre a las 10:00 con "Marta"
+  Cuando Laura abre la agenda del 2 de diciembre
+  Entonces no ve el turno de Ana
+
+Escenario: Día sin turnos
+  Dado que Laura ya entró a su cuenta
+  Y no hay turnos el 3 de diciembre
+  Cuando Laura abre la agenda del 3 de diciembre
+  Entonces ve el mensaje "No hay turnos para este día"
+```

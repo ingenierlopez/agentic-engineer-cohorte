@@ -18,4 +18,16 @@
 
 ## Criterios de aceptación
 
-Pendiente: paso 4 de la clase 3.
+```gherkin
+Escenario: Cancelar un turno desde el enlace
+  Dado que Ana tiene un turno "reservado" el 2 de diciembre a las 10:00
+  Cuando abre el enlace de su reserva y cancela el turno
+  Entonces el turno queda "cancelado"
+  Y el 2 de diciembre a las 10:00 vuelve a aparecer como horario libre
+
+Escenario: Cancelar un turno que ya estaba cancelado
+  Dado que el turno de Ana del 2 de diciembre a las 10:00 está "cancelado"
+  Cuando Ana vuelve a abrir el enlace de su reserva y pide cancelar
+  Entonces no cambia nada
+  Y se muestra el mensaje "Este turno ya estaba cancelado"
+```

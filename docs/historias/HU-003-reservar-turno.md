@@ -19,4 +19,22 @@
 
 ## Criterios de aceptación
 
-Pendiente: paso 4 de la clase 3.
+```gherkin
+Escenario: Reservar un horario libre
+  Dado que el negocio atiende de 09:00 a 18:00 y el servicio "Corte" dura 30 minutos
+  Y no hay turnos el 2 de diciembre a las 10:00
+  Cuando Ana reserva "Corte" el 2 de diciembre a las 10:00 con su nombre y el teléfono "3001234567"
+  Entonces el turno queda "reservado" a nombre de Ana
+  Y Ana no tuvo que crear una cuenta
+
+Escenario: Sin elegir empleada se asigna la primera libre
+  Dado que "Marta" tiene un turno el 2 de diciembre a las 10:00
+  Y "Sofía" está libre a esa hora
+  Cuando Ana reserva "Corte" el 2 de diciembre a las 10:00 sin elegir empleada
+  Entonces el turno queda asignado a "Sofía"
+
+Escenario: Horario ocupado
+  Dado que ya existe un turno el 2 de diciembre de 10:00 a 10:30 con "Marta"
+  Cuando Luis intenta reservar con "Marta" el 2 de diciembre a las 10:15
+  Entonces la reserva se rechaza con el mensaje "Ese horario ya está ocupado"
+```

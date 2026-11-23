@@ -16,4 +16,17 @@
 
 ## Criterios de aceptación
 
-Pendiente: paso 4 de la clase 3.
+```gherkin
+Escenario: Laura entra a su cuenta
+  Dado que Laura es la dueña de la peluquería
+  Cuando se identifica con su acceso
+  Entonces ve su agenda y su configuración
+
+Escenario: Una persona sin acceso intenta ver la agenda
+  Dado que Ana no tiene acceso de dueña
+  Cuando abre la dirección de la agenda del día
+  Entonces no ve ninguna cita
+  Y se le pide identificarse
+```
+
+> El método de acceso (clave, enlace por correo) sigue sin decidir; los escenarios no lo fijan.
