@@ -11,11 +11,13 @@
 ## Notas
 
 - Se reserva con nombre y teléfono, sin crear cuenta ni login.
-- El cliente elige el servicio y, si quiere, la empleada. Si no elige, se asigna la primera libre.
+- El cliente elige el servicio y, si quiere, la empleada. Si no elige, se asigna según BR-09.
 - Los horarios libres dependen del servicio (su duración) y de la empleada.
 - Reservar sin intervención de Laura es lo que mide la métrica principal (PRD §4).
-- Pendiente de definir: qué cuenta como "horario libre" (descanso entre citas, anticipación mínima) y qué pasa si dos clientes reservan el mismo hueco a la vez (PRD §7).
-- Pendiente de definir: qué datos personales se guardan y por cuánto tiempo (PRD §7).
+- Horario libre: dentro del horario de atención (BR-07), que no haya pasado (BR-02) y sin descanso entre citas (BR-01).
+- Si dos clientes reservan el mismo horario a la vez, gana quien confirma primero (BR-03).
+- Se guardan nombre y teléfono, sin plazo de borrado (BR-06, ver riesgo R3 del PRD).
+- Al reservar, el cliente recibe el enlace de su reserva con un código imposible de adivinar (BR-05).
 
 ## Criterios de aceptación
 
@@ -37,4 +39,41 @@ Escenario: Horario ocupado
   Dado que ya existe un turno el 2 de diciembre de 10:00 a 10:30 con "Marta"
   Cuando Luis intenta reservar con "Marta" el 2 de diciembre a las 10:15
   Entonces la reserva se rechaza con el mensaje "Ese horario ya está ocupado"
+
+Escenario: Sin elegir empleada se asigna la que tenga menos turnos
+  Dado que "Marta" tiene 3 turnos el 2 de diciembre y "Sofía" tiene 1
+  Y ambas están libres a las 10:00
+  Cuando Ana reserva "Corte" el 2 de diciembre a las 10:00 sin elegir empleada
+  Entonces el turno queda asignado a "Sofía"
+
+Escenario: Empate en el día se resuelve por la semana
+  Dado que "Marta" y "Sofía" tienen 2 turnos cada una el 2 de diciembre
+  Y en esa semana "Marta" tiene 8 turnos y "Sofía" tiene 5
+  Y ambas están libres a las 10:00
+  Cuando Ana reserva "Corte" el 2 de diciembre a las 10:00 sin elegir empleada
+  Entonces el turno queda asignado a "Sofía"
+
+Escenario: Empate en el día y en la semana
+  Dado que Laura agregó primero a "Marta" y después a "Sofía"
+  Y ambas tienen 2 turnos el 2 de diciembre y 8 en esa semana
+  Y ambas están libres a las 10:00
+  Cuando Ana reserva "Corte" el 2 de diciembre a las 10:00 sin elegir empleada
+  Entonces el turno queda asignado a "Marta"
+
+Escenario: Dos clientes reservan el mismo horario a la vez
+  Dado que "Marta" está libre el 2 de diciembre a las 10:00
+  Cuando Ana y Luis reservan con "Marta" el 2 de diciembre a las 10:00 al mismo tiempo
+  Y Ana confirma primero
+  Entonces el turno queda "reservado" a nombre de Ana
+  Y la reserva de Luis se rechaza con el mensaje "Ese horario ya está ocupado"
+
+Escenario: Horario que ya pasó
+  Dado que hoy es 2 de diciembre y son las 11:00
+  Cuando Ana intenta reservar "Corte" el 2 de diciembre a las 10:00
+  Entonces la reserva se rechaza con el mensaje "Ese horario ya pasó"
+
+Escenario: Fuera del horario de atención
+  Dado que el negocio atiende de 09:00 a 18:00
+  Cuando Ana intenta reservar "Corte" el 2 de diciembre a las 18:30
+  Entonces la reserva se rechaza con el mensaje "Fuera del horario de atención"
 ```

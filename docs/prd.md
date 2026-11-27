@@ -65,6 +65,24 @@ Un enlace de reserva por negocio. El MVP son solo los **5 Must**: cubren el fluj
 
 Los bloques son el orden de construcción: configuración y acceso → reservar → cancelar → agenda del día.
 
+### Reglas de negocio
+
+Decididas por el autor en la clase 4.
+
+| ID | Regla | Mensaje si no se cumple |
+|---|---|---|
+| BR-01 | No hay descanso entre citas: un turno puede empezar justo cuando termina otro. | — |
+| BR-02 | No hay anticipación mínima: se puede reservar cualquier horario libre que no haya pasado. | "Ese horario ya pasó" |
+| BR-03 | Si dos clientes reservan el mismo horario a la vez, gana quien confirma primero. | "Ese horario ya está ocupado" |
+| BR-04 | Laura entra con una clave. | — |
+| BR-05 | El enlace de cancelación lleva un código aleatorio imposible de adivinar. | — |
+| BR-06 | Se guardan el nombre y el teléfono del cliente, sin plazo de borrado. | — |
+| BR-07 | Una reserva fuera del horario de atención se rechaza. | "Fuera del horario de atención" |
+| BR-08 | Todos los horarios se muestran y se guardan en la zona horaria del negocio. | — |
+| BR-09 | Si el cliente no elige empleada, se asigna, entre las libres a esa hora: 1) la que tenga menos turnos reservados ese día; 2) si empatan, la que tenga menos turnos reservados en la semana (lunes a domingo); 3) si siguen empatadas, la que Laura agregó primero. Los turnos cancelados no cuentan. | — |
+
+Mensajes de error aprobados: "Indica la duración del servicio" (HU-001), "Ese horario ya está ocupado", "Ese horario ya pasó" y "Fuera del horario de atención" (HU-003), "Este turno ya estaba cancelado" (HU-004) y "No hay turnos para este día" (HU-005).
+
 ## 6. Fuera del MVP
 
 Cada punto con su porqué:
@@ -87,12 +105,10 @@ Cada punto con su porqué:
 
 - **R1.** Sin recordatorios, el dolor de las "citas olvidadas" no queda resuelto en el MVP.
 - **R2.** Sin cuentas de empleadas, solo Laura ve la agenda completa. Las empleadas dependen de ella para conocer su día.
+- **R3.** Los datos del cliente se guardan sin plazo (BR-06). En Colombia, la Ley 1581 (habeas data) puede exigir la autorización del cliente y que pueda pedir que se borren sus datos. Está por verificar antes del piloto.
 
 ### Preguntas abiertas
 
-Reglas de negocio que el PRD aún no define. Se resuelven en la spec (clase 4):
+Las reglas de "horario libre", concurrencia, acceso, enlace de cancelación y datos personales quedaron decididas en §5 (BR-01 a BR-09). Sigue abierta:
 
-- Qué cuenta como "horario libre": descanso entre citas y anticipación mínima para reservar.
-- Cómo se identifica y protege el enlace de cancelación de una reserva.
-- Qué datos personales del cliente se guardan, y por cuánto tiempo.
-- Qué pasa cuando dos clientes intentan reservar el mismo hueco a la vez.
+- La métrica (§4) cuenta como intervención que Laura cree una cita, pero crearla a mano es un Should (§5, fila 7): en el MVP esas citas no quedan en el sistema y no se pueden contar.

@@ -14,7 +14,7 @@
 - Cancelar por cuenta propia no cuenta como intervención manual de Laura (PRD §4).
 - No existe reprogramar: se cancela y se reserva de nuevo (PRD §6).
 - Al cancelar, el horario vuelve a quedar libre.
-- Pendiente de definir: cómo se identifica y protege el enlace de cancelación (PRD §7).
+- El enlace de la reserva lleva un código aleatorio imposible de adivinar (BR-05).
 
 ## Criterios de aceptación
 

@@ -12,7 +12,7 @@
 
 - Solo Laura ve la agenda completa de todas las empleadas (PRD §5).
 - Las empleadas y los clientes no tienen cuenta ni login (PRD §6).
-- Pendiente de definir: el método de acceso (por ejemplo, clave o enlace por correo) y su seguridad (PRD §7).
+- Laura entra con una clave (BR-04).
 
 ## Criterios de aceptación
 
@@ -31,5 +31,3 @@ Escenario: Una persona sin acceso intenta ver la agenda
   Entonces no ve el turno de Luis de las 09:30
   Y se le pide identificarse
 ```
-
-> El método de acceso (clave, enlace por correo) sigue sin decidir; los escenarios no lo fijan.

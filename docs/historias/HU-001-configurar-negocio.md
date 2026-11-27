@@ -15,7 +15,9 @@
 - Cada servicio tiene una duración.
 - El negocio tiene de 1 a 3 empleadas (PRD §3).
 - Las empleadas no tienen cuenta propia (PRD §6).
-- Pendiente de definir: descanso entre citas y anticipación mínima para reservar (PRD §7).
+- No hay descanso entre citas (BR-01) ni anticipación mínima para reservar (BR-02).
+- Los horarios usan la zona horaria del negocio (BR-08).
+- El orden en que Laura agrega a las empleadas es el último desempate al asignar un turno (BR-09).
 
 ## Criterios de aceptación
 
