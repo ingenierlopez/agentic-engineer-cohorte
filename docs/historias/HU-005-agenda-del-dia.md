@@ -15,6 +15,7 @@
 - Las citas canceladas por el cliente dejan de ocupar el horario (HU-004).
 - Cada turno muestra hora de inicio y fin, servicio, empleada, nombre y teléfono del cliente; orden por hora y, a la misma hora, por el orden en que Laura agregó a las empleadas (BR-19).
 - Un turno de una empleada desactivada que no se pudo reasignar aparece con la marca "(sin reasignar)" (BR-17).
+- La agenda abre en el día de hoy y se puede pasar al día anterior o al siguiente (BR-24).
 - Fuera del MVP: vista semanal, bloqueo de horarios y crear o cancelar citas desde la agenda (Should, PRD §5).
 
 ## Criterios de aceptación

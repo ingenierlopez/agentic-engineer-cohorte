@@ -95,6 +95,10 @@ Decididas por el autor en la clase 4.
 | BR-18 | Si Laura cambia la duración de un servicio, los turnos existentes conservan la duración original; la nueva aplica a las reservas nuevas. | — |
 | BR-19 | La agenda del día muestra por turno: hora de inicio y fin, servicio, empleada, nombre y teléfono del cliente. Orden por hora de inicio; a la misma hora, por el orden en que Laura agregó a las empleadas. | — |
 | BR-20 | Al confirmar la reserva, Ana ve en pantalla el enlace de su reserva (no hay SMS ni correo en el MVP). | — |
+| BR-21 | Si Laura cambia el horario de atención, los turnos existentes se mantienen aunque queden fuera; el nuevo horario aplica a las reservas nuevas. | — |
+| BR-22 | La duración de un servicio debe ser mayor que 0 minutos. | "Indica la duración del servicio" |
+| BR-23 | Un mismo teléfono puede tener varios turnos, sin límite. | — |
+| BR-24 | La agenda abre en el día de hoy y Laura puede pasar al día anterior o al siguiente. | — |
 
 Mensajes de error aprobados: "Indica la duración del servicio" (HU-001), "Clave incorrecta" (HU-002), "Ese horario ya está ocupado", "Ese horario ya pasó", "Fuera del horario de atención", "Datos inválidos" y "Servicio no disponible" (HU-003), "Este turno ya estaba cancelado", "Este turno ya pasó" y "Reserva no encontrada" (HU-004) y "No hay turnos para este día" (HU-005).
 
@@ -125,6 +129,6 @@ Cada punto con su porqué:
 
 ### Preguntas abiertas
 
-Las reglas de "horario libre", concurrencia, acceso, enlace de cancelación y datos personales quedaron decididas en §5 (BR-01 a BR-20). Sigue abierta:
+Las reglas de "horario libre", concurrencia, acceso, enlace de cancelación y datos personales quedaron decididas en §5 (BR-01 a BR-24). Sigue abierta:
 
 - La métrica (§4) cuenta como intervención que Laura cree una cita, pero crearla a mano es un Should (§5, fila 7): en el MVP esas citas no quedan en el sistema y no se pueden contar.

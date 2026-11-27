@@ -17,6 +17,7 @@
 - Horario libre: día abierto según el horario por día de la semana (BR-13), al menos la mitad del servicio dentro del horario de atención (BR-07), no ha pasado (BR-02), sin descanso entre citas (BR-01) y minuto a minuto (BR-10).
 - Todas las empleadas activas atienden en el horario del negocio (BR-14).
 - Al confirmar, Ana ve en pantalla el enlace de su reserva (BR-20).
+- Un mismo teléfono puede tener varios turnos (BR-23).
 - Nombre obligatorio y teléfono colombiano de 10 dígitos, con o sin +57 (BR-11). Servicio y empleada deben existir (BR-12).
 - Si dos clientes reservan el mismo horario a la vez, gana quien confirma primero (BR-03).
 - Se guardan nombre y teléfono, sin plazo de borrado (BR-06, ver riesgo R3 del PRD).

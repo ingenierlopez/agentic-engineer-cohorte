@@ -17,7 +17,8 @@
 - Las empleadas no tienen cuenta propia (PRD §6) y atienden en el horario del negocio (BR-14).
 - El horario de atención se configura por día de la semana: cerrado o un tramo de apertura a cierre (BR-13).
 - Laura puede desactivar servicios y empleadas; los turnos de una empleada desactivada se reasignan solos (BR-17).
-- Cambiar la duración de un servicio no cambia los turnos existentes (BR-18).
+- Cambiar la duración de un servicio no cambia los turnos existentes (BR-18); la duración debe ser mayor que 0 (BR-22).
+- Cambiar el horario de atención no cambia los turnos existentes (BR-21).
 - No hay descanso entre citas (BR-01) ni anticipación mínima para reservar (BR-02).
 - Los horarios usan la zona horaria del negocio (BR-08).
 - El orden en que Laura agrega a las empleadas es el último desempate al asignar un turno (BR-09).
@@ -64,4 +65,17 @@ Escenario: Cambiar la duración de un servicio
   Cuando Laura cambia la duración de "Corte" a 45 minutos
   Entonces el turno de Ana sigue de 10:00 a 10:30
   Y las reservas nuevas de "Corte" duran 45 minutos
+
+Escenario: Cambiar el horario de atención
+  Dado que el negocio atiende el sábado de 09:00 a 14:00
+  Y Ana tiene un turno el sábado 5 de diciembre a las 13:00
+  Cuando Laura cambia el horario del sábado a cerrado
+  Entonces el turno de Ana sigue en la agenda
+  Y el enlace de reserva ya no ofrece horarios el sábado
+
+Escenario: Duración de 0 minutos
+  Dado que Laura ya entró a su cuenta
+  Cuando intenta crear el servicio "Tinte" con duración de 0 minutos
+  Entonces el servicio no se guarda
+  Y se muestra el mensaje "Indica la duración del servicio"
 ```
