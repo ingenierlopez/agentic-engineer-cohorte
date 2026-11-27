@@ -14,7 +14,8 @@
 - El cliente elige el servicio y, si quiere, la empleada. Si no elige, se asigna según BR-09.
 - Los horarios libres dependen del servicio (su duración) y de la empleada.
 - Reservar sin intervención de Laura es lo que mide la métrica principal (PRD §4).
-- Horario libre: dentro del horario de atención (BR-07), que no haya pasado (BR-02) y sin descanso entre citas (BR-01).
+- Horario libre: empieza dentro del horario de atención aunque termine después (BR-07), no ha pasado (BR-02), sin descanso entre citas (BR-01) y minuto a minuto (BR-10).
+- Nombre obligatorio y teléfono colombiano de 10 dígitos, con o sin +57 (BR-11). Servicio y empleada deben existir (BR-12).
 - Si dos clientes reservan el mismo horario a la vez, gana quien confirma primero (BR-03).
 - Se guardan nombre y teléfono, sin plazo de borrado (BR-06, ver riesgo R3 del PRD).
 - Al reservar, el cliente recibe el enlace de su reserva con un código imposible de adivinar (BR-05).
@@ -29,7 +30,7 @@ Escenario: Reservar un horario libre
   Entonces el turno queda "reservado" a nombre de Ana
   Y Ana no tuvo que crear una cuenta
 
-Escenario: Sin elegir empleada se asigna la primera libre
+Escenario: Sin elegir empleada se asigna una que esté libre
   Dado que "Marta" tiene un turno el 2 de diciembre a las 10:00
   Y "Sofía" está libre a esa hora
   Cuando Ana reserva "Corte" el 2 de diciembre a las 10:00 sin elegir empleada
@@ -76,4 +77,24 @@ Escenario: Fuera del horario de atención
   Dado que el negocio atiende de 09:00 a 18:00
   Cuando Ana intenta reservar "Corte" el 2 de diciembre a las 18:30
   Entonces la reserva se rechaza con el mensaje "Fuera del horario de atención"
+
+Escenario: Turno que termina después del cierre
+  Dado que el negocio atiende de 09:00 a 18:00 y el servicio "Corte" dura 30 minutos
+  Cuando Ana reserva "Corte" el 2 de diciembre a las 17:45
+  Entonces el turno queda "reservado" de 17:45 a 18:15
+
+Escenario: Teléfono con o sin indicativo
+  Cuando Ana reserva "Corte" el 2 de diciembre a las 10:00 con el teléfono "3001234567"
+  Y Luis reserva "Corte" el 2 de diciembre a las 11:00 con el teléfono "+57 3109876543"
+  Entonces el teléfono de Ana se guarda como "+573001234567"
+  Y el de Luis como "+573109876543"
+
+Escenario: Teléfono inválido
+  Cuando Ana intenta reservar "Corte" el 2 de diciembre a las 10:00 con el teléfono "30012"
+  Entonces la reserva se rechaza con el mensaje "Datos inválidos"
+
+Escenario: Servicio que no existe
+  Dado que el negocio no ofrece el servicio "Manicure"
+  Cuando Ana intenta reservar "Manicure" el 2 de diciembre a las 10:00
+  Entonces la reserva se rechaza con el mensaje "Servicio no disponible"
 ```

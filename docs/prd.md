@@ -77,11 +77,14 @@ Decididas por el autor en la clase 4.
 | BR-04 | Laura entra con una clave. | — |
 | BR-05 | El enlace de cancelación lleva un código aleatorio imposible de adivinar. | — |
 | BR-06 | Se guardan el nombre y el teléfono del cliente, sin plazo de borrado. | — |
-| BR-07 | Una reserva fuera del horario de atención se rechaza. | "Fuera del horario de atención" |
+| BR-07 | Una reserva que empieza fuera del horario de atención se rechaza. Puede terminar después del cierre si empieza dentro. | "Fuera del horario de atención" |
 | BR-08 | Todos los horarios se muestran y se guardan en la zona horaria del negocio. | — |
 | BR-09 | Si el cliente no elige empleada, se asigna, entre las libres a esa hora: 1) la que tenga menos turnos reservados ese día; 2) si empatan, la que tenga menos turnos reservados en la semana (lunes a domingo); 3) si siguen empatadas, la que Laura agregó primero. Los turnos cancelados no cuentan. | — |
+| BR-10 | Los horarios se ofrecen minuto a minuto (10:00, 10:01, 10:02…). Un horario sin ninguna empleada libre no se ofrece. | — |
+| BR-11 | El nombre no puede estar vacío. El teléfono es colombiano de 10 dígitos, con o sin +57, y se guarda como `+57` + 10 dígitos. | "Datos inválidos" |
+| BR-12 | El servicio y la empleada elegidos deben existir en el negocio. | "Servicio no disponible" |
 
-Mensajes de error aprobados: "Indica la duración del servicio" (HU-001), "Ese horario ya está ocupado", "Ese horario ya pasó" y "Fuera del horario de atención" (HU-003), "Este turno ya estaba cancelado" (HU-004) y "No hay turnos para este día" (HU-005).
+Mensajes de error aprobados: "Indica la duración del servicio" (HU-001), "Ese horario ya está ocupado", "Ese horario ya pasó", "Fuera del horario de atención", "Datos inválidos" y "Servicio no disponible" (HU-003), "Este turno ya estaba cancelado" (HU-004) y "No hay turnos para este día" (HU-005).
 
 ## 6. Fuera del MVP
 
@@ -109,6 +112,6 @@ Cada punto con su porqué:
 
 ### Preguntas abiertas
 
-Las reglas de "horario libre", concurrencia, acceso, enlace de cancelación y datos personales quedaron decididas en §5 (BR-01 a BR-09). Sigue abierta:
+Las reglas de "horario libre", concurrencia, acceso, enlace de cancelación y datos personales quedaron decididas en §5 (BR-01 a BR-12). Sigue abierta:
 
 - La métrica (§4) cuenta como intervención que Laura cree una cita, pero crearla a mano es un Should (§5, fila 7): en el MVP esas citas no quedan en el sistema y no se pueden contar.
