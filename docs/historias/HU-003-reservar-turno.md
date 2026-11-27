@@ -14,7 +14,9 @@
 - El cliente elige el servicio y, si quiere, la empleada. Si no elige, se asigna según BR-09.
 - Los horarios libres dependen del servicio (su duración) y de la empleada.
 - Reservar sin intervención de Laura es lo que mide la métrica principal (PRD §4).
-- Horario libre: empieza dentro del horario de atención aunque termine después (BR-07), no ha pasado (BR-02), sin descanso entre citas (BR-01) y minuto a minuto (BR-10).
+- Horario libre: día abierto según el horario por día de la semana (BR-13), al menos la mitad del servicio dentro del horario de atención (BR-07), no ha pasado (BR-02), sin descanso entre citas (BR-01) y minuto a minuto (BR-10).
+- Todas las empleadas activas atienden en el horario del negocio (BR-14).
+- Al confirmar, Ana ve en pantalla el enlace de su reserva (BR-20).
 - Nombre obligatorio y teléfono colombiano de 10 dígitos, con o sin +57 (BR-11). Servicio y empleada deben existir (BR-12).
 - Si dos clientes reservan el mismo horario a la vez, gana quien confirma primero (BR-03).
 - Se guardan nombre y teléfono, sin plazo de borrado (BR-06, ver riesgo R3 del PRD).
@@ -29,6 +31,7 @@ Escenario: Reservar un horario libre
   Cuando Ana reserva "Corte" el 2 de diciembre a las 10:00 con su nombre y el teléfono "3001234567"
   Entonces el turno queda "reservado" a nombre de Ana
   Y Ana no tuvo que crear una cuenta
+  Y Ana ve en pantalla el enlace de su reserva
 
 Escenario: Sin elegir empleada se asigna una que esté libre
   Dado que "Marta" tiene un turno el 2 de diciembre a las 10:00
@@ -97,4 +100,18 @@ Escenario: Servicio que no existe
   Dado que el negocio no ofrece el servicio "Manicure"
   Cuando Ana intenta reservar "Manicure" el 2 de diciembre a las 10:00
   Entonces la reserva se rechaza con el mensaje "Servicio no disponible"
+
+Escenario: Menos de la mitad del servicio dentro del horario
+  Dado que el negocio atiende de 09:00 a 18:00 y el servicio "Corte" dura 30 minutos
+  Cuando Ana intenta reservar "Corte" el 2 de diciembre a las 17:46
+  Entonces la reserva se rechaza con el mensaje "Fuera del horario de atención"
+
+Escenario: Día cerrado
+  Dado que el negocio está cerrado los domingos
+  Cuando Ana intenta reservar "Corte" el domingo 6 de diciembre a las 10:00
+  Entonces la reserva se rechaza con el mensaje "Fuera del horario de atención"
+
+Escenario: Nombre vacío
+  Cuando Ana intenta reservar "Corte" el 2 de diciembre a las 10:00 sin nombre y con el teléfono "3001234567"
+  Entonces la reserva se rechaza con el mensaje "Datos inválidos"
 ```

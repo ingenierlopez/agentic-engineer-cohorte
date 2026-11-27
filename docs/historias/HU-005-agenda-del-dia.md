@@ -13,6 +13,8 @@
 - Solo Laura ve la agenda, y es la completa, de todas las empleadas (PRD §5).
 - Que Laura mire su agenda no cuenta como intervención manual (PRD §4).
 - Las citas canceladas por el cliente dejan de ocupar el horario (HU-004).
+- Cada turno muestra hora de inicio y fin, servicio, empleada, nombre y teléfono del cliente; orden por hora y, a la misma hora, por el orden en que Laura agregó a las empleadas (BR-19).
+- Un turno de una empleada desactivada que no se pudo reasignar aparece con la marca "(sin reasignar)" (BR-17).
 - Fuera del MVP: vista semanal, bloqueo de horarios y crear o cancelar citas desde la agenda (Should, PRD §5).
 
 ## Criterios de aceptación
@@ -25,6 +27,14 @@ Escenario: Ver la agenda del día de todas las empleadas
   Cuando Laura abre la agenda del 2 de diciembre
   Entonces ve primero el turno de las 09:30 de Sofía con Luis
   Y después el turno de las 10:00 de Marta con Ana
+  Y cada turno muestra la hora de inicio y fin, el servicio, la empleada, el nombre y el teléfono del cliente
+
+Escenario: Turnos a la misma hora
+  Dado que Laura ya entró a su cuenta
+  Y Laura agregó primero a "Marta" y después a "Sofía"
+  Y ambas tienen un turno el 2 de diciembre a las 10:00
+  Cuando Laura abre la agenda del 2 de diciembre
+  Entonces ve primero el turno de "Marta" y después el de "Sofía"
 
 Escenario: Un turno cancelado no aparece en la agenda
   Dado que Laura ya entró a su cuenta

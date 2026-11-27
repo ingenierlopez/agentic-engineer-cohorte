@@ -1,6 +1,6 @@
 # Spec · HU-003 · Reservar un turno
 
-Fuente: `docs/prd.md` (§5, reglas BR-01 a BR-12) y `docs/historias/HU-003-reservar-turno.md`. Spec viva: cambia en el mismo PR que el código.
+Fuente: `docs/prd.md` (§5, reglas BR-01 a BR-20) y `docs/historias/HU-003-reservar-turno.md`. Spec viva: cambia en el mismo PR que el código.
 
 ## 1. Contexto
 
@@ -19,6 +19,7 @@ Escenario: Reservar un horario libre
   Cuando Ana reserva "Corte" el 2 de diciembre a las 10:00 con su nombre y el teléfono "3001234567"
   Entonces el turno queda "reservado" a nombre de Ana
   Y Ana no tuvo que crear una cuenta
+  Y Ana ve en pantalla el enlace de su reserva
 
 Escenario: Sin elegir empleada se asigna una que esté libre
   Dado que "Marta" tiene un turno el 2 de diciembre a las 10:00
@@ -87,6 +88,20 @@ Escenario: Servicio que no existe
   Dado que el negocio no ofrece el servicio "Manicure"
   Cuando Ana intenta reservar "Manicure" el 2 de diciembre a las 10:00
   Entonces la reserva se rechaza con el mensaje "Servicio no disponible"
+
+Escenario: Menos de la mitad del servicio dentro del horario
+  Dado que el negocio atiende de 09:00 a 18:00 y el servicio "Corte" dura 30 minutos
+  Cuando Ana intenta reservar "Corte" el 2 de diciembre a las 17:46
+  Entonces la reserva se rechaza con el mensaje "Fuera del horario de atención"
+
+Escenario: Día cerrado
+  Dado que el negocio está cerrado los domingos
+  Cuando Ana intenta reservar "Corte" el domingo 6 de diciembre a las 10:00
+  Entonces la reserva se rechaza con el mensaje "Fuera del horario de atención"
+
+Escenario: Nombre vacío
+  Cuando Ana intenta reservar "Corte" el 2 de diciembre a las 10:00 sin nombre y con el teléfono "3001234567"
+  Entonces la reserva se rechaza con el mensaje "Datos inválidos"
 ```
 
 ## 3. Reglas de negocio
@@ -97,7 +112,7 @@ Escenario: Servicio que no existe
 | R2 | Dos turnos reservados de la misma empleada no se solapan. Un turno puede empezar justo cuando termina otro (sin descanso). | BR-01, escenario "Horario ocupado" |
 | R3 | No se puede reservar un horario cuyo inicio ya pasó. No hay anticipación mínima. | BR-02 |
 | R4 | Si dos reservas compiten por el mismo horario, gana la que se confirma primero; la otra se rechaza. | BR-03 |
-| R5 | El turno debe empezar dentro del horario de atención del negocio. Puede terminar después del cierre (un "Corte" de 30 min a las 17:45 es válido). | BR-07 |
+| R5 | El turno debe caer en un día abierto, empezar desde la apertura y tener al menos la mitad de su duración antes del cierre. Con cierre a las 18:00, un "Corte" de 30 min puede empezar hasta las 17:45. | BR-07, BR-13 |
 | R6 | Horas y fechas se interpretan y se guardan en la zona horaria del negocio. | BR-08 |
 | R7 | Si no se elige empleada, se asigna, entre las libres: menos turnos reservados ese día → menos turnos reservados en la semana (lunes a domingo) → la que Laura agregó primero. | BR-09 |
 | R8 | Los turnos cancelados no ocupan horario ni cuentan para R7. | BR-09, HU-004 |
@@ -105,7 +120,10 @@ Escenario: Servicio que no existe
 | R10 | Al reservar se genera un enlace de la reserva con un código aleatorio imposible de adivinar. | BR-05 |
 | R11 | Los horarios se ofrecen minuto a minuto (10:00, 10:01, 10:02…): cualquier minuto en que el turno completo quepa libre es válido. Un horario sin ninguna empleada libre no se ofrece. | BR-10 |
 | R12 | El nombre no puede estar vacío. El teléfono es colombiano: 10 dígitos, con o sin el indicativo +57; se guarda como `+57` + 10 dígitos. | BR-11 |
-| R13 | El servicio y la empleada elegidos deben existir en el negocio. | BR-12 |
+| R13 | El servicio y la empleada elegidos deben existir en el negocio y estar activos. | BR-12, BR-17 |
+| R14 | Todas las empleadas activas atienden en el horario del negocio; no hay horario por empleada. | BR-14 |
+| R15 | La duración del turno es la del servicio en el momento de reservar; cambiarla después no altera el turno. | BR-18 |
+| R16 | Al confirmar, Ana ve en pantalla el enlace de su reserva. | BR-20 |
 
 ## 4. Contrato
 
@@ -123,7 +141,7 @@ Conceptual: rutas y formato se fijan en `docs/arquitectura.md`.
 | | Contenido |
 |---|---|
 | Entrada | Servicio, fecha, hora de inicio, empleada (opcional), nombre, teléfono |
-| Salida | Turno con estado `reservado`: servicio, fecha, hora de inicio y fin, empleada asignada, nombre del cliente y enlace de la reserva (R10) |
+| Salida | Turno con estado `reservado`: servicio, fecha, hora de inicio y fin, empleada asignada, nombre del cliente y enlace de la reserva, que se muestra en pantalla (R10, R16) |
 
 ### Errores
 
@@ -133,9 +151,9 @@ Los tests comparan el mensaje exacto.
 |---|---|---|
 | La empleada elegida ya tiene un turno que se solapa, o perdió la carrera con otra reserva. Sin empleada elegida: todas se ocuparon entre ver el horario y confirmar (un horario sin nadie libre no se ofrece) | R2, R4 | `Ese horario ya está ocupado` |
 | El inicio del turno ya pasó | R3 | `Ese horario ya pasó` |
-| El inicio del turno está fuera del horario de atención | R5 | `Fuera del horario de atención` |
+| Día cerrado, inicio antes de la apertura o menos de la mitad del servicio antes del cierre | R5 | `Fuera del horario de atención` |
 | Nombre vacío o teléfono que no cumple el formato | R12 | `Datos inválidos` |
-| El servicio o la empleada no existen en el negocio | R13 | `Servicio no disponible` |
+| El servicio o la empleada no existen o están desactivados | R13 | `Servicio no disponible` |
 
 ## 5. Fuera de alcance
 
