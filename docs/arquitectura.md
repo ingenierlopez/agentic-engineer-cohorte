@@ -48,7 +48,7 @@ flowchart LR
 | Enlace de la reserva (ver y cancelar) | Ana | HU-004 |
 | Agenda del día | Laura | HU-005 |
 
-Las rutas y el formato de la API se fijan al construir cada historia, en su spec y en el mismo PR que el código. La forma del enlace de reserva sigue abierta (spec HU-001, pregunta 6).
+Las rutas y el formato de la API se fijan al construir cada historia, en su spec y en el mismo PR que el código. El enlace de reserva del negocio es `/r/<nombre-corto>` (BR-29).
 
 ## Decisiones
 
