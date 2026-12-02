@@ -6,12 +6,12 @@ Memoria del proyecto entre clases. El agente lee la sección **Estado actual** a
 
 | Campo | Valor |
 |---|---|
-| Producto | _(nombre de tu producto)_ |
-| Clase en curso | 2 · Tu entorno y tu producto |
-| Última clase completada | — |
-| Fecha | _(AAAA-MM-DD)_ |
-| Siguiente paso | Completar la ficha de la idea |
-| Progreso | 1 / 7 |
+| Producto | Turnos |
+| Clase en curso | 5 · Taller agéntico |
+| Última clase completada | 4 · Especificación y arquitectura |
+| Fecha | 2026-12-02 |
+| Siguiente paso | Fusionar el PR #4 y construir HU-001 con TDD desde `specs/HU-001/spec.md` |
+| Progreso | 4 / 7 |
 
 ---
 
@@ -28,6 +28,12 @@ Por defecto: Next.js + TypeScript, Vitest, Playwright, GitHub Actions, Docker, T
 ## Bitácora
 
 Entradas nuevas **arriba**. No se reescriben las anteriores.
+
+### Clase 4 · Especificación y arquitectura · 2026-12-02
+- Entregable: specs vivas de HU-001 y HU-003 en `specs/`, `docs/dominio.md` (glosario, agregados `Negocio` y `Agenda`, eventos), `docs/arquitectura.md` (C4 niveles 1 y 2 en Mermaid), `docs/adr/0001-stack.md` y esqueleto Next.js que compila (PR #4).
+- Decisiones: reglas de negocio BR-01 a BR-24 en el PRD; stack Next.js + TypeScript, Vitest y Playwright en una sola app (ADR 0001); un solo contexto delimitado en el MVP; `Servicio` es entidad y el turno guarda su propia duración (BR-18).
+- Aprendí: separar el dominio (`src/dominio`) de Next permite probar las reglas sin servidor; la `Agenda` como agregado atómico resuelve BR-03.
+- Pendiente: 8 preguntas abiertas de la spec de HU-001 (horario inválido, nombres, reactivar, editar, zona horaria, forma del enlace, negocio incompleto, duración máxima); ADR 0002 de almacenamiento; specs de HU-002, HU-004 y HU-005.
 
 ### Clase 3 · Tu PRD con IA · 2026-11-22
 - Entregable: `docs/prd.md` con 7 secciones y 5 Must (PR #3), 5 historias con criterios Gherkin en `docs/historias/` y revisión de la spec con nota C en `docs/spec-review.md`.
