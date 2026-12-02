@@ -5,14 +5,15 @@
 ## Prioridad y dependencias
 
 - **Prioridad:** Must (bloque 1).
-- **Depende de:** ninguna.
+- **Depende de:** que el administrador de Turnos haya dado de alta el negocio (BR-15).
 - **Habilita:** HU-001 y HU-005.
 
 ## Notas
 
 - Solo Laura ve la agenda completa de todas las empleadas (PRD §5).
 - Las empleadas y los clientes no tienen cuenta ni login (PRD §6).
-- Pendiente de definir: el método de acceso (por ejemplo, clave o enlace por correo) y su seguridad (PRD §7).
+- Laura entra con una clave (BR-04).
+- El administrador de Turnos le entrega la clave inicial y se la restablece si la olvida; no hay registro propio ni recuperación por correo (BR-15).
 
 ## Criterios de aceptación
 
@@ -30,6 +31,10 @@ Escenario: Una persona sin acceso intenta ver la agenda
   Cuando Ana abre la dirección de la agenda del 2 de diciembre
   Entonces no ve el turno de Luis de las 09:30
   Y se le pide identificarse
-```
 
-> El método de acceso (clave, enlace por correo) sigue sin decidir; los escenarios no lo fijan.
+Escenario: Clave incorrecta
+  Dado que Laura es la dueña de la peluquería
+  Cuando se identifica con una clave equivocada
+  Entonces no ve la agenda
+  Y se muestra el mensaje "Clave incorrecta"
+```

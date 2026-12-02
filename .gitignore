@@ -24,3 +24,8 @@ Thumbs.db
 
 # Copia de ensayo local
 turnos-ensayo/
+
+# Next.js
+.vercel
+*.tsbuildinfo
+next-env.d.ts

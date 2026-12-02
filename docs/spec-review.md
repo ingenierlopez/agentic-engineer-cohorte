@@ -1,25 +1,28 @@
-# Revisión de spec: Turnos (PRD)
+# Revisión de spec: Turnos (PRD, historias y spec de HU-003)
 
-Fecha: 2026-11-22 · Skill: `referencia/harness/agents/SKILL_Evaluate.md` · Versión evaluada: `docs/prd.md` en el commit `e8b9eb3`.
+Fecha: 2026-11-26 · Skill: `referencia/harness/agents/SKILL_Evaluate.md` · Versión evaluada: rama `clase-04-spec-arquitectura` (commit `010b2c9`).
 
-La revisión anterior evaluaba solo la ficha de idea (nota D). Quedó en el historial de git.
+Cambios frente a la revisión anterior (`5b49dd5`, mismo día): se cerraron las 6 decisiones de producto (BR-13 a BR-20, administrador de Turnos, riesgo R4) y cada historia ganó escenarios de error. **P4 y T2 pasan a Cumple en los 4 bloques** (BR-21 a BR-24 cierran los últimos supuestos). La nota sigue en C solo porque falta la arquitectura (D1, crítico).
 
 ## Artefactos encontrados
 
-- `docs/ficha-idea.md` y `docs/prd.md`.
-- **No existen:** `specs/`, `docs/adr/`, `AGENTS.md`, `design.md`.
+- `docs/ficha-idea.md`, `docs/prd.md` (BR-01 a BR-20), `docs/historias/HU-001` a `HU-005` (35 escenarios en total), `specs/HU-003/spec.md`.
+- **No existen:** `docs/adr/`, `docs/arquitectura.md`, `docs/dominio.md`, `design.md`, `AGENTS.md`, `package.json`.
 
 ## 1. Olas
 
-| Ola | Nota | Justificación |
-|---|---|---|
-| MVP Turnos (5 Must, 4 bloques) | **C** | El alcance es concreto y tiene fuera de alcance explícito, pero faltan críticos: reglas de negocio, aceptación observable, casos de prueba y arquitectura. |
-
-Es C y no D porque las capacidades de `docs/prd.md` §5 son concretas y de ellas se pueden derivar criterios de aceptación. Los 4 bloques de construcción todavía no son unidades de trabajo con su propia spec, así que se evalúa una sola ola.
+| Ola | Historias | Nota | Justificación |
+|---|---|---|---|
+| Bloque 1 · Configuración y acceso | HU-001, HU-002 | **C** | Producto y TDD listos. Falta D1. |
+| Bloque 2 · Reservar | HU-003 | **C** | Producto, TDD y spec viva listos. Falta D1. |
+| Bloque 3 · Cancelar | HU-004 | **C** | Producto y TDD listos. Falta D1. |
+| Bloque 4 · Agenda del día | HU-005 | **C** | Producto y TDD listos. Falta D1. |
 
 ## 2. Recomendación
 
-No planificar todavía. Resolver los vacíos críticos en la **clase 4 (spec y arquitectura)**: reglas de negocio, criterios de aceptación con casos de prueba y arquitectura mínima. Después volver a evaluar. Con eso se espera llegar a B o A.
+- **El PRD está afinado.** Los criterios de producto (P1 a P6) y de TDD críticos (T1, T2) cumplen en los 4 bloques. No quedan decisiones de producto pendientes (sección 6).
+- **El único crítico que falta es D1**, y es justamente el trabajo de la clase 4: dominio (paso 2), C4 (paso 3) y ADR (paso 4). Con eso, los 4 bloques deberían pasar a **B**.
+- Planificar primero el **bloque 2** (HU-003): es el núcleo y ya tiene su spec viva.
 
 ## 3. Evaluación por lente
 
@@ -29,47 +32,51 @@ No planificar todavía. Resolver los vacíos críticos en la **clase 4 (spec y a
 
 | Criterio | Estado | Evidencia | Corrección mínima |
 |---|---|---|---|
-| P1 (*) Problema y usuario | Cumple | `docs/prd.md` §2 y §3 (Laura y Ana, con objetivo y dolor) | Validar con 2 o 3 negocios (S1, §7). |
-| P2 (*) Alcance | Cumple | §5: 5 Must como capacidades concretas, con bloques de construcción | Ninguna. |
-| P3 (*) Fuera de alcance | Cumple | §6: cada punto con su porqué | Ninguna. |
-| P4 (*) Reglas de negocio | **Falta** | Solo aparecen como preguntas abiertas en §7 (horario libre, enlace de cancelación, datos personales, reservas simultáneas) | Definir reglas identificables (BR-01…): descanso entre citas, anticipación mínima, asignación de la primera empleada libre, cancelación. Exige decisiones de producto. |
-| P5 Criterio de éxito | Cumple | §4: 80 %, 60 días, 5 negocios, fórmula y definición de intervención manual | La línea base es un supuesto (S2); confirmarla con el registro de 2 semanas. |
-| P6 Decisiones pendientes | Cumple | §7, "Preguntas abiertas" | Asignar responsable y fecha a cada una. |
+| P1 (*) Problema y usuario | Cumple | `docs/prd.md` §2 y §3 (Laura, Ana y el administrador de Turnos) | Validar con 2 o 3 negocios (S1). |
+| P2 (*) Alcance | Cumple | `docs/prd.md` §5: 5 Must, cada uno con su historia | Ninguna. |
+| P3 (*) Fuera de alcance | Cumple | `docs/prd.md` §6; BR-13, BR-14 y BR-15 dicen qué queda en el Should; `specs/HU-003/spec.md` §5 | Ninguna. |
+| P4 (*) Reglas de negocio | Cumple | `docs/prd.md` §5, tabla "Reglas de negocio" (BR-01 a BR-24), sin contradicciones; `specs/HU-003/spec.md` §3 (HU003-R01 a HU003-R17) | Ninguna. |
+| P5 Criterio de éxito | Cumple | `docs/prd.md` §4 | Confirmar la línea base (S2). |
+| P6 Decisiones pendientes | Cumple | `docs/prd.md` §7 "Preguntas abiertas" (métrica vs. Should) | Asignar responsable y fecha. |
 
 ### TDD
 
 | Criterio | Estado | Evidencia | Corrección mínima |
 |---|---|---|---|
-| T1 (*) Aceptación observable | **Falta** | Ningún requisito de §5 trae un resultado observable | Un criterio por Must (dado, cuando, entonces). |
-| T2 (*) Casos de prueba | **Falta** | No hay entradas ni resultados esperados | Incluir al menos: cruce de horarios, dos clientes al mismo hueco, reserva fuera del horario de atención, cancelar una cita ya cancelada. |
-| T3 Runner y comando | Parcial | `CONTEXT.md` línea 26: Vitest y Playwright por defecto, sin comando ni ubicación | Escribir comando y carpeta cuando exista el código. |
-| T4 Declaración TDD | N/A | El equipo no la ha declarado | No imponerla. |
+| T1 (*) Aceptación observable | Cumple | Gherkin en las 5 historias; `specs/HU-003/spec.md` §2 idéntico a la historia | Ninguna. |
+| T2 (*) Casos de prueba | Cumple | Feliz, error y bordes con datos concretos: HU-001 (8, incluye reasignación y "(sin reasignar)"), HU-002 (3, clave incorrecta), HU-003 (16, incluye concurrencia, 17:45/17:46 y día cerrado), HU-004 (4, turno empezado y enlace inexistente), HU-005 (4, misma hora) | Ninguna. HU-001 ya tiene los escenarios de duración 0 y cambio de horario (8 en total). |
+| T3 Runner y comando | Parcial | `CONTEXT.md` línea 26 (Vitest); `docs/clases/clase-05-taller-agentico/README.md` línea 115 | Escribir `npm test` y la carpeta de pruebas cuando exista el esqueleto (clase 4, paso 5). |
+| T4 Declaración TDD | Parcial | Guía de la clase 5, líneas 1 y 33 ("los Gherkin son los tests"); no está en `CLAUDE.md` | Agregarla a `CLAUDE.md` en la clase 5. |
 
 ### Diseño
 
 | Criterio | Estado | Evidencia | Corrección mínima |
 |---|---|---|---|
-| D1 (*) Arquitectura | **Falta** | Solo el stack por defecto en `CONTEXT.md` | Componentes y modelo de datos (negocio, empleada, servicio, cita) y un ADR. |
-| D2 Contratos | Falta | Ninguno | API de disponibilidad, reserva y cancelación. |
-| D3 design.md | Falta | No existe; el producto tiene interfaz (enlace de reserva y agenda) | `design.md` mínimo para las pantallas de los 5 Must. |
-| D4 Restricciones | Falta | Solo aparecen como preguntas abiertas en §7 (datos personales) | Declarar seguridad del acceso de Laura y del enlace de cancelación, datos personales, concurrencia y zona horaria. |
+| D1 (*) Arquitectura | **Falta** | Solo el stack por defecto en `CONTEXT.md` línea 26; no existen `docs/arquitectura.md` ni `docs/dominio.md` | Clase 4, pasos 2 a 4: componentes, modelo de datos (Negocio, Horario por día, Empleada, Servicio, Turno) y dónde viven las reglas de solapamiento (BR-03) y reasignación (BR-17). |
+| D2 Contratos | Parcial | `specs/HU-003/spec.md` §4 (conceptual) | Rutas y formato en `docs/arquitectura.md`. |
+| D3 design.md | Falta | No existe; el producto tiene interfaz | `design.md` mínimo. Ojo con BR-10: elegir entre cientos de minutos libres puede chocar con "reservar en menos de un minuto" (`docs/prd.md` §3, Ana). |
+| D4 Restricciones | Parcial | BR-04, BR-05, BR-06, BR-08, BR-15, R3 y R4 | Falta: cómo se guarda la clave (nunca en texto plano), duración de la sesión, rendimiento esperado y despliegue. Va en el ADR. |
 
 ## 4. Coherencia entre artefactos
 
-- `CLAUDE.md` declara como fuentes de verdad `specs/` y `docs/adr/`, que no existen todavía.
-- `CONTEXT.md` (tabla "Estado actual") sigue desactualizado: producto y fecha como marcadores, y el siguiente paso apunta a la ficha, que ya existe.
-- Dependencias a verificar: ninguna externa, porque los recordatorios quedaron fuera. Si vuelven, verificar el proveedor de mensajes.
-- La métrica cuenta como intervención que Laura cree una cita (§4), pero crearlas a mano es un Should (§5, fila 7). Mientras no exista, las citas por teléfono o presencial quedan fuera del sistema y la línea base no se registra en la herramienta.
-- `docs/presentaciones/clase-02-teoria.pptx` aparece modificado en el árbol de trabajo. No forma parte de esta revisión.
+- **Colisión de nombres (resuelta):** las reglas de la spec se renombraron a `HU003-R01…`; los riesgos del PRD siguen como R1 a R4. La convención está escrita al final de `specs/HU-003/spec.md` §3.
+- **Ruta de la spec:** las guías de las clases 4 y 5 esperan `specs/HU-001/spec.md` "Reservar un turno"; aquí es `specs/HU-003/`. Ajustar los comandos de la clase 5.
+- **HU-003 demasiado grande:** 16 escenarios. No cumple "Pequeña" (INVEST). Sugerencia para el plan: tareas separadas para disponibilidad (BR-07, BR-10, BR-13), asignación (BR-09) y validación (BR-11, BR-12).
+- **PRD §3 dice "1 a 3 empleadas"** y BR-17 dice "sin límite": no se contradicen (uno describe el piloto, otro el sistema) y HU-001 ya lo aclara.
+- **Estado del proceso desactualizado:** `CONTEXT.md` "Estado actual" sigue en la clase 2; la bitácora no tiene la clase 4.
+- `CLAUDE.md` declara `docs/adr/` como fuente de verdad y todavía no existe.
+- **Dependencias a verificar:** Ley 1581 (habeas data), riesgo R3: verificar con una fuente legal antes del piloto.
 
 ## 5. Los tres vacíos más graves
 
-1. **Sin reglas de negocio de disponibilidad (P4).** Sin definir qué es un "horario libre" no se puede implementar el núcleo del producto.
-2. **Sin criterios de aceptación ni casos de prueba (T1, T2).** El agente no sabría cuándo terminó cada Must.
-3. **Sin arquitectura ni restricciones (D1, D4).** Falta decidir cómo se evita que dos reservas ocupen el mismo hueco y cómo se protegen el acceso de Laura y el enlace de cancelación.
+1. **Sin arquitectura ni modelo de datos (D1).** Único crítico que falta; bloquea las 4 olas. Es la clase 4.
+2. **Restricciones de seguridad (D4).** Cómo se guarda la clave de Laura y cuánto dura su sesión. Va en el ADR.
+3. **Sin `design.md` (D3).** BR-10 (minuto a minuto) necesita una decisión de interfaz para que reservar siga tomando menos de un minuto.
 
 ## 6. Supuestos propuestos
 
-Ninguno para los críticos: cerrarlos exige decisiones de producto y diseño, así que cuentan como **Falta**.
+Aprobados por el autor el 2026-11-26 y convertidos en reglas: cambio de horario con turnos futuros (BR-21), duración mayor que 0 (BR-22), sin límite de turnos por teléfono (BR-23) y navegación de la agenda (BR-24).
 
-Para T3 (no crítico): asumir Vitest como runner. **Pendiente de aprobación.** Confirmar el comando en la spec.
+Pendiente de aprobación:
+
+- **T3:** runner Vitest con `npm test`, a confirmar en la clase 5.

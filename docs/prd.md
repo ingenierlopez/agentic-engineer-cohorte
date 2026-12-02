@@ -32,6 +32,10 @@ Negocio con 1 a 3 empleadas y entre 20 y 40 citas por semana.
 - **Objetivo:** reservar un corte en menos de un minuto, a la hora que le sirve, sin esperar respuesta.
 - **Dolor:** escribe por WhatsApp y le responden horas después. A veces el horario que le confirmaron ya estaba ocupado.
 
+### Administrador de Turnos
+
+El dueño del producto. Da de alta cada negocio, entrega la clave inicial a la dueña y la restablece si la olvida (BR-15). Lo hace fuera de la app (script o datos), sin pantalla propia en el MVP.
+
 ## 4. Métricas de éxito
 
 **Principal:** 80 % de las citas reservadas sin intervención manual de Laura.
@@ -65,6 +69,39 @@ Un enlace de reserva por negocio. El MVP son solo los **5 Must**: cubren el fluj
 
 Los bloques son el orden de construcción: configuración y acceso → reservar → cancelar → agenda del día.
 
+### Reglas de negocio
+
+Decididas por el autor en la clase 4.
+
+| ID | Regla | Mensaje si no se cumple |
+|---|---|---|
+| BR-01 | No hay descanso entre citas: un turno puede empezar justo cuando termina otro. | — |
+| BR-02 | No hay anticipación mínima: se puede reservar cualquier horario libre que no haya pasado. | "Ese horario ya pasó" |
+| BR-03 | Si dos clientes reservan el mismo horario a la vez, gana quien confirma primero. | "Ese horario ya está ocupado" |
+| BR-04 | Laura entra con una clave. | "Clave incorrecta" |
+| BR-05 | El enlace de cancelación lleva un código aleatorio imposible de adivinar. | — |
+| BR-06 | Se guardan el nombre y el teléfono del cliente, sin plazo de borrado. | — |
+| BR-07 | Un turno se rechaza si empieza antes de la apertura, si cae en un día cerrado o si menos de la mitad de su duración queda dentro del horario de atención. Ejemplo con cierre a las 18:00: "Corte" de 30 min puede empezar hasta las 17:45. | "Fuera del horario de atención" |
+| BR-08 | Todos los horarios se muestran y se guardan en la zona horaria del negocio. | — |
+| BR-09 | Si el cliente no elige empleada, se asigna, entre las libres a esa hora: 1) la que tenga menos turnos reservados ese día; 2) si empatan, la que tenga menos turnos reservados en la semana (lunes a domingo); 3) si siguen empatadas, la que Laura agregó primero. Los turnos cancelados no cuentan. | — |
+| BR-10 | Los horarios se ofrecen minuto a minuto (10:00, 10:01, 10:02…). Un horario sin ninguna empleada libre no se ofrece. | — |
+| BR-11 | El nombre no puede estar vacío. El teléfono es colombiano de 10 dígitos, con o sin +57, y se guarda como `+57` + 10 dígitos. | "Datos inválidos" |
+| BR-12 | El servicio y la empleada elegidos deben existir en el negocio y estar activos. | "Servicio no disponible" |
+| BR-13 | Laura configura el horario de atención por día de la semana. Cada día está cerrado o tiene un solo tramo (apertura y cierre). Pausas y fechas especiales quedan en el Should "Bloquear horarios o días". | — |
+| BR-14 | Todas las empleadas atienden en el horario del negocio. No hay horario por empleada en el MVP. | — |
+| BR-15 | El administrador de Turnos da de alta el negocio, entrega la clave inicial a Laura y la restablece si la olvida. No hay registro propio ni recuperación por correo. | — |
+| BR-16 | Ana puede cancelar mientras el turno no haya empezado. Desde la hora de inicio ya no. Un enlace con un código que no existe muestra un error. | "Este turno ya pasó" · "Reserva no encontrada" |
+| BR-17 | Laura puede desactivar un servicio o una empleada: deja de ofrecerse en reservas nuevas. No hay límite de empleadas. Los turnos de un servicio desactivado se mantienen. Los turnos futuros de una empleada desactivada pasan automáticamente a una empleada libre a esa hora (criterio de BR-09, en orden de fecha y hora); si no hay ninguna libre, el turno se queda con ella y la agenda lo marca "(sin reasignar)". | — |
+| BR-18 | Si Laura cambia la duración de un servicio, los turnos existentes conservan la duración original; la nueva aplica a las reservas nuevas. | — |
+| BR-19 | La agenda del día muestra por turno: hora de inicio y fin, servicio, empleada, nombre y teléfono del cliente. Orden por hora de inicio; a la misma hora, por el orden en que Laura agregó a las empleadas. | — |
+| BR-20 | Al confirmar la reserva, Ana ve en pantalla el enlace de su reserva (no hay SMS ni correo en el MVP). | — |
+| BR-21 | Si Laura cambia el horario de atención, los turnos existentes se mantienen aunque queden fuera; el nuevo horario aplica a las reservas nuevas. | — |
+| BR-22 | La duración de un servicio debe ser mayor que 0 minutos. | "Indica la duración del servicio" |
+| BR-23 | Un mismo teléfono puede tener varios turnos, sin límite. | — |
+| BR-24 | La agenda abre en el día de hoy y Laura puede pasar al día anterior o al siguiente. | — |
+
+Mensajes de error aprobados: "Indica la duración del servicio" (HU-001), "Clave incorrecta" (HU-002), "Ese horario ya está ocupado", "Ese horario ya pasó", "Fuera del horario de atención", "Datos inválidos" y "Servicio no disponible" (HU-003), "Este turno ya estaba cancelado", "Este turno ya pasó" y "Reserva no encontrada" (HU-004) y "No hay turnos para este día" (HU-005).
+
 ## 6. Fuera del MVP
 
 Cada punto con su porqué:
@@ -87,12 +124,11 @@ Cada punto con su porqué:
 
 - **R1.** Sin recordatorios, el dolor de las "citas olvidadas" no queda resuelto en el MVP.
 - **R2.** Sin cuentas de empleadas, solo Laura ve la agenda completa. Las empleadas dependen de ella para conocer su día.
+- **R3.** Los datos del cliente se guardan sin plazo (BR-06). En Colombia, la Ley 1581 (habeas data) puede exigir la autorización del cliente y que pueda pedir que se borren sus datos. Está por verificar antes del piloto.
+- **R4.** Sin horario por empleada (BR-14) ni bloqueos (Should), si una empleada falta un día el sistema sigue aceptando turnos con ella. Laura tendría que avisar al cliente a mano, y eso cuenta como intervención.
 
 ### Preguntas abiertas
 
-Reglas de negocio que el PRD aún no define. Se resuelven en la spec (clase 4):
+Las reglas de "horario libre", concurrencia, acceso, enlace de cancelación y datos personales quedaron decididas en §5 (BR-01 a BR-24). Sigue abierta:
 
-- Qué cuenta como "horario libre": descanso entre citas y anticipación mínima para reservar.
-- Cómo se identifica y protege el enlace de cancelación de una reserva.
-- Qué datos personales del cliente se guardan, y por cuánto tiempo.
-- Qué pasa cuando dos clientes intentan reservar el mismo hueco a la vez.
+- La métrica (§4) cuenta como intervención que Laura cree una cita, pero crearla a mano es un Should (§5, fila 7): en el MVP esas citas no quedan en el sistema y no se pueden contar.
