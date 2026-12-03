@@ -158,6 +158,19 @@ Los tests comparan el mensaje exacto.
 | Nombre vacío o teléfono que no cumple el formato | HU003-R12 | `Datos inválidos` |
 | El servicio o la empleada no existen o están desactivados | HU003-R13 | `Servicio no disponible` |
 
+### Rutas (fijadas al construir)
+
+| Qué | Ruta | Respuesta |
+|---|---|---|
+| Página del enlace de reserva | `/r/<nombre-corto>` (BR-29) | Formulario; al confirmar muestra el enlace de la reserva |
+| Ver horarios libres | `GET /api/negocios/<nombre-corto>/horarios?servicio=<id>&fecha=YYYY-MM-DD[&empleada=<id>]` | `200 { horarios: ["09:00", …] }`. Servicio o empleada inexistente o desactivado: lista vacía |
+| Reservar | `POST /api/negocios/<nombre-corto>/turnos` con `{ servicioId, fecha, hora, empleadaId?, nombre, telefono }` | `201 { turno: { estado, servicio, fecha, inicio, fin, empleada, cliente, enlace } }` |
+| Enlace de la reserva | `/reserva/<código>` | Página de HU-004 (aún no existe) |
+
+Errores de `POST`: cuerpo `{ error: <mensaje exacto de la tabla> }` con `400` (`Datos inválidos`), `409` (`Ese horario ya está ocupado`) o `422` (los demás). Un nombre corto que no existe responde `404 { error: "Negocio no encontrado" }`; una fecha u hora que no existe (por ejemplo `2026-02-30`) es `Datos inválidos`.
+
+HU003-R04 en la base: la restricción de exclusión de `turnos` (ADR 0002) rechaza al segundo. Sin empleada elegida, el servidor vuelve a leer la agenda y reintenta (hasta 3 veces) para asignar otra libre; si no queda ninguna, responde `Ese horario ya está ocupado`.
+
 ## 5. Fuera de alcance
 
 - Cancelar el turno (HU-004) y ver la agenda (HU-005).

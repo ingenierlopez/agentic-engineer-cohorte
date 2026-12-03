@@ -62,6 +62,20 @@ export class Negocio {
     this.nombre = datos.nombre;
   }
 
+  /** Rearma un negocio ya configurado (por ejemplo, leído del almacenamiento) con sus ids. */
+  static reconstruir(datos: {
+    nombre: string;
+    horario: HorarioSemanal;
+    servicios: readonly Servicio[];
+    empleadas: readonly Empleada[];
+  }): Negocio {
+    const negocio = new Negocio({ nombre: datos.nombre });
+    negocio.configurarHorario(datos.horario);
+    negocio._servicios = datos.servicios.map((s) => ({ ...s }));
+    negocio._empleadas = datos.empleadas.map((e) => ({ ...e }));
+    return negocio;
+  }
+
   get horarioDeAtencion(): HorarioSemanal {
     return copiarHorario(this.horario);
   }
