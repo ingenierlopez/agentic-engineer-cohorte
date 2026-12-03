@@ -19,6 +19,8 @@ export default defineConfig({
     baseURL: `http://localhost:${PUERTO}`,
     trace: "on-first-retry",
     screenshot: "on",
+    // Para seguir las pruebas a ojo: E2E_LENTO=600 npx playwright test --headed
+    launchOptions: { slowMo: Number(process.env.E2E_LENTO ?? 0) },
   },
   webServer: {
     command: process.env.CI ? `npm run build && npm run start -- -p ${PUERTO}` : `npm run dev -- -p ${PUERTO}`,
