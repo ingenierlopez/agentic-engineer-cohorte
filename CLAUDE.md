@@ -17,6 +17,7 @@
 - Lee `AGENTS.md` antes de escribir código de Next.js: la versión instalada puede ser más nueva que lo que conoces.
 - El dominio va en `src/dominio`, en TypeScript puro y sin depender de Next ni del almacenamiento (ver `docs/dominio.md`).
 - La UI va en `src/app`; la API, en sus route handlers. Arquitectura en `docs/arquitectura.md`, decisiones en `docs/adr/`.
+- Los datos van en `src/datos` (Drizzle sobre PostgreSQL, ADR 0003). Cada historia edita solo su archivo de `src/datos/esquema/`. Las migraciones se generan solo al integrar en la rama de la clase, nunca en un worktree.
 
 ## Git
 - Trabaja en la rama de la clase (`clase-NN-slug`). Nunca hagas commit en `main`.

@@ -54,3 +54,4 @@ Las rutas y el formato de la API se fijan al construir cada historia, en su spec
 
 - [ADR 0001 · Stack del MVP](adr/0001-stack.md)
 - [ADR 0002 · Almacenamiento: PostgreSQL gestionado](adr/0002-almacenamiento.md)
+- [ADR 0003 · Cliente de PostgreSQL y migraciones: Drizzle](adr/0003-cliente-postgres.md)
