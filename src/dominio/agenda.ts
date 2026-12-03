@@ -1,4 +1,4 @@
-import { ErrorDeDominio, MENSAJES } from "./errores";
+import { validarDuracion } from "./negocio";
 import { fechaDe, sumarMinutos, type Fecha, type FechaHora } from "./tiempo";
 
 export interface Cliente {
@@ -17,8 +17,6 @@ export interface Turno {
   readonly sinReasignar: boolean;
 }
 
-let siguienteTurno = 1;
-
 /** Crea un turno ya reservado. Las validaciones de reservar (BR-01, BR-02, BR-07) son de HU-003. */
 export function crearTurno(datos: {
   cliente: Cliente;
@@ -27,14 +25,15 @@ export function crearTurno(datos: {
   inicio: FechaHora;
   duracionMinutos: number;
 }): Turno {
-  if (!(datos.duracionMinutos > 0)) throw new ErrorDeDominio(MENSAJES.duracionInvalida);
+  const duracion = validarDuracion(datos.duracionMinutos);
   return {
-    id: `turno-${siguienteTurno++}`,
+    // Identidad del turno, no el código de la reserva (BR-05), que es de HU-003.
+    id: crypto.randomUUID(),
     cliente: { ...datos.cliente },
     servicioId: datos.servicioId,
     empleadaId: datos.empleadaId,
     inicio: datos.inicio,
-    fin: sumarMinutos(datos.inicio, datos.duracionMinutos),
+    fin: sumarMinutos(datos.inicio, duracion),
     estado: "reservado",
     sinReasignar: false,
   };
