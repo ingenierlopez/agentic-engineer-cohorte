@@ -1,0 +1,15 @@
+# PostgreSQL para desarrollo local (ADR 0002). Credenciales solo de desarrollo.
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: turnos
+      POSTGRES_PASSWORD: turnos
+      POSTGRES_DB: turnos
+    ports:
+      - "5432:5432"
+    volumes:
+      - datos-postgres:/var/lib/postgresql/data
+
+volumes:
+  datos-postgres:
