@@ -158,6 +158,8 @@ Los tests comparan el mensaje exacto.
 | Nombre vacío o teléfono que no cumple el formato | HU003-R12 | `Datos inválidos` |
 | El servicio o la empleada no existen o están desactivados | HU003-R13 | `Servicio no disponible` |
 
+Si una reserva tiene varios errores, se responde con el primero en este orden: `Datos inválidos` → `Servicio no disponible` → `Fuera del horario de atención` → `Ese horario ya pasó` → `Ese horario ya está ocupado`.
+
 ### Rutas (fijadas al construir)
 
 | Qué | Ruta | Respuesta |

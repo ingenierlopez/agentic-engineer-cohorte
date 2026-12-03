@@ -130,7 +130,7 @@ export async function cargarAgenda(negocioId: string, fecha: Fecha): Promise<Age
 }
 
 /** Violación de la restricción de exclusión (código 23P01 de PostgreSQL), quizá envuelta por Drizzle. */
-function esSolapamiento(error: unknown): boolean {
+export function esSolapamiento(error: unknown): boolean {
   for (let e = error; e && typeof e === "object"; e = (e as { cause?: unknown }).cause) {
     if ((e as { code?: unknown }).code === "23P01") return true;
   }
