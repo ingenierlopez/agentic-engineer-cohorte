@@ -4,9 +4,13 @@ export { Negocio, type Empleada, type HorarioSemanal, type Servicio, type Tramo 
 export {
   asignarEmpleada,
   desactivarEmpleada,
+  enlaceDeLaReserva,
   enlaceDeReserva,
   horariosOfrecidos,
+  normalizarTelefono,
+  reservarTurno,
   type EnlaceDeReserva,
   type ResultadoDeReasignacion,
+  type SolicitudDeReserva,
 } from "./reserva";
 export type { DiaDeLaSemana, Fecha, FechaHora, Hora } from "./tiempo";
