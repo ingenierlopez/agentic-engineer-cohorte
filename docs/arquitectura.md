@@ -42,7 +42,7 @@ flowchart LR
 
 | Página | Quién | Historia |
 |---|---|---|
-| Acceso (clave) | Laura | HU-002 |
+| Acceso (clave), una por negocio | Laura | HU-002 |
 | Configuración del negocio | Laura | HU-001 |
 | Enlace de reserva del negocio | Ana | HU-003 |
 | Enlace de la reserva (ver y cancelar) | Ana | HU-004 |
@@ -54,3 +54,4 @@ Las rutas y el formato de la API se fijan al construir cada historia, en su spec
 
 - [ADR 0001 · Stack del MVP](adr/0001-stack.md)
 - [ADR 0002 · Almacenamiento: PostgreSQL gestionado](adr/0002-almacenamiento.md)
+- [ADR 0003 · Cliente de PostgreSQL y migraciones: Drizzle](adr/0003-cliente-postgres.md)

@@ -1,0 +1,50 @@
+.pagina {
+  max-width: 28rem;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  font-family: var(--font-geist-sans), sans-serif;
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.formulario label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-weight: 600;
+}
+
+.formulario input,
+.formulario select,
+.formulario button {
+  font: inherit;
+  font-weight: 400;
+  padding: 0.6rem;
+  border: 1px solid #bbb;
+  border-radius: 0.5rem;
+}
+
+.formulario button {
+  background: #111;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.formulario button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.error {
+  color: #b00020;
+  font-weight: 600;
+}
+
+.confirmacion a {
+  word-break: break-all;
+}

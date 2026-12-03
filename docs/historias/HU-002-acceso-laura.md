@@ -14,6 +14,8 @@
 - Las empleadas y los clientes no tienen cuenta ni login (PRD §6).
 - Laura entra con una clave (BR-04).
 - El administrador de Turnos le entrega la clave inicial y se la restablece si la olvida; no hay registro propio ni recuperación por correo (BR-15).
+- La sesión dura 30 días en una cookie `httpOnly` y Laura puede cerrarla (supuesto S2, aprobado en la clase 6 con la opción de salir).
+- Cada negocio tiene su propia pantalla de acceso, con su nombre corto en la dirección; Laura solo escribe la clave. Si el administrador restablece la clave, se cierran las sesiones abiertas (decisiones de la clase 6).
 
 ## Criterios de aceptación
 
@@ -37,4 +39,10 @@ Escenario: Clave incorrecta
   Cuando se identifica con una clave equivocada
   Entonces no ve la agenda
   Y se muestra el mensaje "Clave incorrecta"
+
+Escenario: Laura cierra sesión
+  Dado que Laura ya entró a su cuenta
+  Cuando cierra sesión
+  Entonces vuelve a la pantalla de acceso
+  Y si abre la dirección de la agenda del 2 de diciembre se le pide identificarse
 ```
