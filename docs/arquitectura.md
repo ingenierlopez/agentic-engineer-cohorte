@@ -42,7 +42,7 @@ flowchart LR
 
 | Página | Quién | Historia |
 |---|---|---|
-| Acceso (clave) | Laura | HU-002 |
+| Acceso (clave), una por negocio | Laura | HU-002 |
 | Configuración del negocio | Laura | HU-001 |
 | Enlace de reserva del negocio | Ana | HU-003 |
 | Enlace de la reserva (ver y cancelar) | Ana | HU-004 |
