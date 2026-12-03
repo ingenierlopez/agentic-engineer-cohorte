@@ -50,7 +50,7 @@ Las mismas palabras en el negocio, la spec y el código. En el código se usan e
 
 | Objeto de valor | Atributos | Regla que valida al crearse |
 |---|---|---|
-| `Duracion` | minutos | Mayor que 0 (BR-22) |
+| `Duracion` | minutos | Número entero mayor que 0 (BR-22, HU001-R06) |
 | `Horario` | inicio, fin | El fin es inicio + duración; dos horarios se solapan si uno empieza antes de que termine el otro (BR-01) |
 | `Tramo` | apertura, cierre | El cierre es posterior a la apertura (BR-25) |
 | `HorarioDeAtencion` | un `Tramo` o "cerrado" por cada día de lunes a domingo | Un solo tramo por día (BR-13) |

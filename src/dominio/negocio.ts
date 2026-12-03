@@ -24,8 +24,9 @@ export interface Empleada {
   readonly activa: boolean;
 }
 
-function validarDuracion(minutos: number | undefined): number {
-  if (minutos === undefined || !(minutos > 0)) {
+/** HU001-R06: número entero de minutos mayor que 0. */
+export function validarDuracion(minutos: number | undefined): number {
+  if (minutos === undefined || !Number.isInteger(minutos) || minutos <= 0) {
     throw new ErrorDeDominio(MENSAJES.duracionInvalida);
   }
   return minutos;
@@ -119,7 +120,11 @@ export class Negocio {
     return empleada;
   }
 
-  /** Solo la marca inactiva. Para reasignar sus turnos usa `desactivarEmpleada` (reserva.ts). */
+  /**
+   * Solo la marca inactiva: el `Negocio` no conoce la `Agenda` (son agregados distintos,
+   * docs/dominio.md §3). Para cumplir HU001-R11 usa `desactivarEmpleada` de reserva.ts,
+   * que además reasigna sus turnos futuros.
+   */
   desactivarEmpleada(id: string): void {
     const i = this.indice(this._empleadas, id);
     this._empleadas[i] = { ...this._empleadas[i], activa: false };

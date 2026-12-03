@@ -228,6 +228,39 @@ describe("HU-001 · Reglas de la spec", () => {
     expect(lunes.at(-1)).toBe("17:37");
   });
 
+  it("HU001-R12: un horario que empieza justo cuando terminan los turnos sí se ofrece", () => {
+    const { negocio, corte, marta, sofia } = negocioConfigurado();
+    const agenda = new Agenda([
+      crearTurno({ cliente: ANA, servicioId: corte.id, empleadaId: marta.id, inicio: "2026-12-07T10:00", duracionMinutos: 30 }),
+      crearTurno({ cliente: LUIS, servicioId: corte.id, empleadaId: sofia.id, inicio: "2026-12-07T10:00", duracionMinutos: 30 }),
+    ]);
+
+    const lunes = horariosOfrecidos(negocio, agenda, {
+      servicioId: corte.id,
+      fecha: "2026-12-07",
+      ahora: AHORA,
+    });
+    // BR-01 y BR-10: sin descanso entre citas; ocupadas de 09:31 a 10:29, libres otra vez a las 10:30.
+    expect(lunes).toContain("09:30");
+    expect(lunes).not.toContain("09:31");
+    expect(lunes).not.toContain("10:00");
+    expect(lunes).not.toContain("10:29");
+    expect(lunes).toContain("10:30");
+  });
+
+  it.each([0.5, 30.5])("HU001-R06: una duración de %s minutos no se guarda", (duracionMinutos) => {
+    const { negocio, corte } = negocioConfigurado();
+
+    expect(() => negocio.crearServicio({ nombre: "Tinte", duracionMinutos })).toThrow(
+      "Indica la duración del servicio",
+    );
+    expect(() => negocio.cambiarDuracionDeServicio(corte.id, duracionMinutos)).toThrow(
+      "Indica la duración del servicio",
+    );
+    expect(negocio.servicios.map((s) => s.nombre)).toEqual(["Corte"]);
+    expect(negocio.servicio(corte.id).duracionMinutos).toBe(30);
+  });
+
   it.each([0, -15])(
     "HU001-R06: cambiar la duración a %i minutos no se guarda",
     (duracionMinutos) => {

@@ -88,7 +88,7 @@ Escenario: Negocio sin horarios disponibles
 | HU001-R03 | El horario de atención se define por día de la semana (lunes a domingo). Cada día está cerrado o tiene un solo tramo, con apertura y cierre; el cierre debe ser posterior a la apertura. | BR-13, BR-25 |
 | HU001-R04 | Todas las empleadas activas atienden en el horario del negocio; no hay horario por empleada. | BR-14 |
 | HU001-R05 | Horas y fechas se interpretan y se guardan en la zona horaria del negocio, que en el MVP es siempre America/Bogota. | BR-08, BR-27 |
-| HU001-R06 | Un servicio necesita una duración en minutos mayor que 0, sin tope máximo. | BR-22, BR-31 |
+| HU001-R06 | Un servicio necesita una duración en minutos enteros, mayor que 0 y sin tope máximo. | BR-22, BR-31 |
 | HU001-R07 | Cambiar la duración de un servicio no altera los turnos existentes; aplica a las reservas nuevas. | BR-18 |
 | HU001-R08 | Cambiar el horario de atención no altera los turnos existentes, aunque queden fuera; aplica a las reservas nuevas. | BR-21 |
 | HU001-R09 | No hay límite de empleadas. Se guarda el orden en que Laura las agrega: es el último desempate de la asignación (BR-09) y el orden de la agenda (BR-19). | BR-17, BR-09, BR-19 |
@@ -120,7 +120,7 @@ Los tests comparan el mensaje exacto.
 
 | Caso | Regla | Mensaje |
 |---|---|---|
-| Crear o cambiar un servicio sin duración, o con duración de 0 minutos o menos | HU001-R06 | `Indica la duración del servicio` |
+| Crear o cambiar un servicio sin duración, con duración de 0 minutos o menos, o con minutos no enteros | HU001-R06 | `Indica la duración del servicio` |
 | Un día abierto con el cierre igual o anterior a la apertura | HU001-R03 | `El cierre debe ser después de la apertura` |
 | Ana abre el enlace de un negocio sin servicios activos, sin empleadas activas o con todos los días cerrados | HU001-R15 | `Este negocio aún no tiene horarios disponibles` |
 
