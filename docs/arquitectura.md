@@ -31,12 +31,12 @@ flowchart LR
 
   web -->|fetch JSON| api
   api --> dominio
-  api -->|lee y guarda| datos[(Almacenamiento<br/>por decidir en ADR 0002)]
+  api -->|lee y guarda| datos[(PostgreSQL<br/>ADR 0002)]
 ```
 
 - Es una sola aplicación Next.js (ADR 0001): las páginas, la API y el dominio se despliegan juntos. Para un MVP con 5 negocios piloto no hace falta separar servicios.
 - La API valida el acceso de Laura y traduce HTTP ↔ dominio. Las reglas (solapamiento, horario de atención, asignación, mensajes de error) viven en `src/dominio`, sin depender de Next ni del almacenamiento, para probarlas con Vitest.
-- El almacenamiento aún no está decidido. Debe guardar la `Agenda` de forma atómica para cumplir BR-03 (gana quien confirma primero).
+- El almacenamiento es PostgreSQL (ADR 0002). Una restricción de exclusión impide que dos turnos reservados de la misma empleada se solapen, así que BR-03 (gana quien confirma primero) se cumple aunque haya varias instancias.
 
 ## Páginas del MVP
 
@@ -53,4 +53,4 @@ Las rutas y el formato de la API se fijan al construir cada historia, en su spec
 ## Decisiones
 
 - [ADR 0001 · Stack del MVP](adr/0001-stack.md)
-- Pendiente: ADR 0002 · Almacenamiento (laboratorio de la clase 4).
+- [ADR 0002 · Almacenamiento: PostgreSQL gestionado](adr/0002-almacenamiento.md)

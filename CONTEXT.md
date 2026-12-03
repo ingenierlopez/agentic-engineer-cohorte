@@ -10,7 +10,7 @@ Memoria del proyecto entre clases. El agente lee la sección **Estado actual** a
 | Clase en curso | 6 · Construcción dirigida y calidad |
 | Última clase completada | 5 · Taller agéntico |
 | Fecha | 2026-12-02 |
-| Siguiente paso | Fusionar el PR #5, abrir `clase-06-construccion-calidad`, escribir `specs/HU-002/spec.md` y construir HU-002 y HU-003 en paralelo |
+| Siguiente paso | Fusionar el PR #5, abrir `clase-06-construccion-calidad`, escribir `specs/HU-002/spec.md` y construir HU-002 y HU-003 en paralelo (cliente de PostgreSQL y migraciones se deciden en la primera de las dos que guarde datos) |
 | Progreso | 5 / 7 |
 
 ---
@@ -25,14 +25,16 @@ Memoria del proyecto entre clases. El agente lee la sección **Estado actual** a
 
 Por defecto: Next.js + TypeScript, Vitest, Playwright, GitHub Actions, Docker, Terraform, k6. Si cambias algo, enlaza el ADR.
 
+- Almacenamiento: PostgreSQL gestionado, con restricción de exclusión para BR-01 y BR-03 ([ADR 0002](docs/adr/0002-almacenamiento.md)).
+
 ## Bitácora
 
 Entradas nuevas **arriba**. No se reescriben las anteriores.
 
 ### Clase 5 · Taller agéntico · 2026-12-02
-- Entregable: harness completo (subagente `revisor` de solo lectura, skill `/cierre-de-clase`, hooks con 35 casos en verde que bloquean commits en `main`, MCP `playwright` conectado) y HU-001 construida con TDD: 17 tests en verde en `tests/unit/hu-001.test.ts` (uno por escenario Gherkin y 7 de reglas) y dominio en `src/dominio` (PR #5). La prueba de fuego (`<` → `<=` en el solapamiento) hace fallar los tests.
-- Decisiones: reglas BR-25 a BR-31 para cerrar las preguntas de HU-001; TDD en rojo → verde → revisión; del revisor se aplicaron solo los hallazgos altos (no hubo) y después se cubrieron los tres medios con tests; en la clase 6 se construyen en paralelo HU-002 (acceso) y HU-003 (reservar), las únicas sin dependencias pendientes. HU-002 solo crea archivos nuevos para no chocar con HU-003.
-- Pendiente: ADR 0002 de almacenamiento (bloquea la API de HU-002 y HU-003); spec de HU-002; decidir si la duración debe ser un número entero de minutos; el revisor ejecutó comandos que no se le pidieron (revisar `.claude/agents/revisor.md`); hallazgos bajos del revisor (contador global de ids de turno, `Negocio.desactivarEmpleada` pública).
+- Entregable: harness completo (subagente `revisor` de solo lectura, skill `/cierre-de-clase`, hooks con 35 casos en verde que bloquean commits en `main`, MCP `playwright` conectado) y HU-001 construida con TDD: 19 tests en verde en `tests/unit/hu-001.test.ts` (uno por cada uno de los 10 escenarios Gherkin y 9 de reglas) y dominio en `src/dominio` (PR #5). La prueba de fuego (`<` → `<=` en el solapamiento) hace fallar los tests. ADR 0002 de almacenamiento.
+- Decisiones: reglas BR-25 a BR-31 para cerrar las preguntas de HU-001; TDD en rojo → verde → revisión; del revisor se aplicaron solo los hallazgos altos (no hubo) y después se cubrieron los tres medios con tests; la duración de un servicio es un número entero de minutos (HU001-R06); el id del turno es un UUID; `Negocio.desactivarEmpleada` sigue pública porque el `Negocio` no conoce la `Agenda` (`docs/dominio.md` §3); almacenamiento en PostgreSQL gestionado con restricción de exclusión ([ADR 0002](docs/adr/0002-almacenamiento.md)); en la clase 6 se construyen en paralelo HU-002 (acceso) y HU-003 (reservar), las únicas sin dependencias pendientes. HU-002 solo crea archivos nuevos para no chocar con HU-003.
+- Pendiente: nada de la clase 5. Lo que sigue es de la clase 6 (ver "Siguiente paso").
 
 ### Clase 4 · Especificación y arquitectura · 2026-12-02
 - Entregable: specs vivas de HU-001 y HU-003 en `specs/`, `docs/dominio.md` (glosario, agregados `Negocio` y `Agenda`, eventos), `docs/arquitectura.md` (C4 niveles 1 y 2 en Mermaid), `docs/adr/0001-stack.md` y esqueleto Next.js que compila (PR #4).
