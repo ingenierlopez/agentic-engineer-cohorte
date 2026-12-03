@@ -210,3 +210,72 @@ describe("HU-001 · Configurar el negocio", () => {
     expect(enlace.mensaje).toBe("Este negocio aún no tiene horarios disponibles");
   });
 });
+
+describe("HU-001 · Reglas de la spec", () => {
+  it("HU001-R07: las reservas nuevas usan la nueva duración del servicio", () => {
+    const { negocio, corte } = negocioConfigurado();
+    const agenda = new Agenda();
+
+    negocio.cambiarDuracionDeServicio(corte.id, 45);
+
+    const lunes = horariosOfrecidos(negocio, agenda, {
+      servicioId: corte.id,
+      fecha: "2026-12-07",
+      ahora: AHORA,
+    });
+    // BR-07 con cierre 18:00: con 45 min el último inicio es 17:37 (antes, con 30 min, 17:45).
+    expect(lunes[0]).toBe("09:00");
+    expect(lunes.at(-1)).toBe("17:37");
+  });
+
+  it.each([0, -15])(
+    "HU001-R06: cambiar la duración a %i minutos no se guarda",
+    (duracionMinutos) => {
+      const { negocio, corte } = negocioConfigurado();
+
+      expect(() => negocio.cambiarDuracionDeServicio(corte.id, duracionMinutos)).toThrow(
+        "Indica la duración del servicio",
+      );
+      expect(negocio.servicio(corte.id).duracionMinutos).toBe(30);
+    },
+  );
+
+  it.each([
+    [
+      "todas las empleadas desactivadas",
+      (n: Negocio, ids: { marta: string; sofia: string }) => {
+        desactivarEmpleada(n, new Agenda(), ids.marta, AHORA);
+        desactivarEmpleada(n, new Agenda(), ids.sofia, AHORA);
+      },
+    ],
+    [
+      "sin servicios activos",
+      (n: Negocio, ids: { corte: string }) => n.desactivarServicio(ids.corte),
+    ],
+    [
+      "todos los días cerrados",
+      (n: Negocio) =>
+        n.configurarHorario({
+          lunes: "cerrado",
+          martes: "cerrado",
+          miercoles: "cerrado",
+          jueves: "cerrado",
+          viernes: "cerrado",
+          sabado: "cerrado",
+          domingo: "cerrado",
+        }),
+    ],
+  ] as const)("HU001-R15: el enlace no permite reservar: %s", (_caso, preparar) => {
+    const { negocio, corte, marta, sofia } = negocioConfigurado();
+    expect(enlaceDeReserva(negocio).disponible).toBe(true);
+
+    preparar(negocio, { corte: corte.id, marta: marta.id, sofia: sofia.id });
+
+    const enlace = enlaceDeReserva(negocio);
+    expect(enlace.disponible).toBe(false);
+    expect(enlace.mensaje).toBe("Este negocio aún no tiene horarios disponibles");
+    expect(
+      horariosOfrecidos(negocio, new Agenda(), { servicioId: corte.id, fecha: "2026-12-07", ahora: AHORA }),
+    ).toEqual([]);
+  });
+});
