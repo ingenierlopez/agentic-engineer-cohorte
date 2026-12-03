@@ -248,6 +248,19 @@ describe("HU-001 · Reglas de la spec", () => {
     expect(lunes).toContain("10:30");
   });
 
+  it.each([0.5, 30.5])("HU001-R06: una duración de %s minutos no se guarda", (duracionMinutos) => {
+    const { negocio, corte } = negocioConfigurado();
+
+    expect(() => negocio.crearServicio({ nombre: "Tinte", duracionMinutos })).toThrow(
+      "Indica la duración del servicio",
+    );
+    expect(() => negocio.cambiarDuracionDeServicio(corte.id, duracionMinutos)).toThrow(
+      "Indica la duración del servicio",
+    );
+    expect(negocio.servicios.map((s) => s.nombre)).toEqual(["Corte"]);
+    expect(negocio.servicio(corte.id).duracionMinutos).toBe(30);
+  });
+
   it.each([0, -15])(
     "HU001-R06: cambiar la duración a %i minutos no se guarda",
     (duracionMinutos) => {
