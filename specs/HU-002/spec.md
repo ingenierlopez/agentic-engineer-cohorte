@@ -69,6 +69,28 @@ Conceptual: rutas y formato se fijan en `docs/arquitectura.md`.
 | Cerrar sesión | Sesión actual | Sesión inválida y paso a la pantalla de acceso del negocio (HU002-R07) |
 | Comprobar acceso | Cualquier petición a una página o a la API de Laura | Si la sesión es válida, es de ese negocio y es posterior al último restablecimiento de la clave, sigue; si no, ningún dato y se le pide identificarse (HU002-R06, HU002-R09, HU002-R10) |
 
+### Rutas
+
+Fijadas al construir HU-002. `[negocio]` es el nombre corto (HU002-R09).
+
+| Ruta | Qué hace | Regla |
+|---|---|---|
+| `GET /n/[negocio]/acceso` | Pantalla de acceso: solo pide la clave y no muestra el nombre del negocio. Con `?error=1` muestra `Clave incorrecta` | HU002-R02, R09 |
+| `POST /api/n/[negocio]/sesion` | Identificarse. Formulario con el campo `clave`. Responde 303 a `/n/[negocio]/agenda` con la cookie `turnos_sesion` (`httpOnly`, `SameSite=Lax`, `Secure` en producción, 30 días), o 303 a `/n/[negocio]/acceso?error=1` | HU002-R02, R05, R08 |
+| `POST /api/n/[negocio]/salir` | Cerrar sesión: borra la sesión guardada y la cookie, y responde 303 a `/n/[negocio]/acceso` | HU002-R07 |
+| `GET /n/[negocio]/agenda` | **Provisional** hasta HU-005: agenda de hoy, enlace a configuración y «Cerrar sesión» | HU002-R06, R08 |
+| `GET /n/[negocio]/configuracion` | **Provisional** hasta que exista la pantalla de HU-001 | HU002-R06 |
+
+Comprobar acceso en dos pasos:
+
+- `src/proxy.ts`: si una ruta de Laura (`/n/[negocio]/agenda…`, `/n/[negocio]/configuracion…` y lo mismo bajo `/api`) llega sin cookie, redirige al acceso del negocio. En la API responde `401` sin cuerpo.
+- Cada página o handler de Laura llama a `src/app/n/[negocio]/sesion.ts`, que valida contra la base de datos el negocio, el vencimiento y el restablecimiento. Las páginas muestran sus datos solo dentro de un `<Suspense>`, después de esa comprobación, como pide `cacheComponents`.
+
+Almacenamiento (`src/datos/esquema/acceso.ts`):
+
+- `claves_de_negocio`: `negocio_id`, `hash` (`scrypt$<sal>$<hash>`) y `restablecida_en`.
+- `sesiones`: `id` (SHA-256 del token de la cookie; el token no se guarda), `negocio_id`, `creada_en` y `expira_en`.
+
 ### Errores
 
 Los tests comparan el mensaje exacto.
@@ -93,6 +115,11 @@ Sin sesión no hay mensaje de error: se lleva a la pantalla de acceso (HU002-R06
 **Riesgo**
 
 - **Clave adivinada a fuerza de intentos.** No se limitan los intentos fallidos, y la pantalla de acceso es pública. Se revisa en la clase 7, con la revisión de seguridad (OWASP).
+
+**Pendiente para después**
+
+- **Script del administrador para poner o restablecer la clave** (BR-15). Fuera de alcance aquí (§5), pero sin él nadie puede entrar hasta que alguien inserte el hash a mano en `claves_de_negocio`. Debe guardar `hashDeClave(clave)` de `src/dominio/acceso.ts` y poner `restablecida_en = now()`, lo que cierra las sesiones abiertas (HU002-R10). Decidido en la clase 6: se anota y se hace después.
+- La migración de `claves_de_negocio` y `sesiones` se genera al integrar en la rama de la clase (ADR 0003).
 
 **Preguntas abiertas**
 
