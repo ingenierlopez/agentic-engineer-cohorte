@@ -71,7 +71,7 @@ Los bloques son el orden de construcción: configuración y acceso → reservar 
 
 ### Reglas de negocio
 
-Decididas por el autor en la clase 4.
+Decididas por el autor en la clase 4 (BR-01 a BR-24) y en la clase 5 (BR-25 a BR-31).
 
 | ID | Regla | Mensaje si no se cumple |
 |---|---|---|
@@ -99,8 +99,15 @@ Decididas por el autor en la clase 4.
 | BR-22 | La duración de un servicio debe ser mayor que 0 minutos. | "Indica la duración del servicio" |
 | BR-23 | Un mismo teléfono puede tener varios turnos, sin límite. | — |
 | BR-24 | La agenda abre en el día de hoy y Laura puede pasar al día anterior o al siguiente. | — |
+| BR-25 | En un día abierto, el cierre debe ser posterior a la apertura. | "El cierre debe ser después de la apertura" |
+| BR-26 | Los nombres de servicios y empleadas no se validan: se aceptan vacíos o repetidos. | — |
+| BR-27 | La zona horaria de todos los negocios es America/Bogota en el MVP; no se configura. | — |
+| BR-28 | Desactivar un servicio o una empleada es definitivo: no se reactivan ni se renombran en el MVP. | — |
+| BR-29 | El enlace de reserva del negocio es `/r/<nombre-corto>`. El administrador fija el nombre corto al dar de alta el negocio; Laura no lo cambia. | — |
+| BR-30 | Si el negocio no tiene servicios activos, ni empleadas activas, o tiene todos los días cerrados, el enlace de reserva muestra un mensaje y no permite reservar. | "Este negocio aún no tiene horarios disponibles" |
+| BR-31 | La duración de un servicio no tiene tope máximo (basta con BR-22). | — |
 
-Mensajes de error aprobados: "Indica la duración del servicio" (HU-001), "Clave incorrecta" (HU-002), "Ese horario ya está ocupado", "Ese horario ya pasó", "Fuera del horario de atención", "Datos inválidos" y "Servicio no disponible" (HU-003), "Este turno ya estaba cancelado", "Este turno ya pasó" y "Reserva no encontrada" (HU-004) y "No hay turnos para este día" (HU-005).
+Mensajes de error aprobados: "Indica la duración del servicio", "El cierre debe ser después de la apertura" y "Este negocio aún no tiene horarios disponibles" (HU-001), "Clave incorrecta" (HU-002), "Ese horario ya está ocupado", "Ese horario ya pasó", "Fuera del horario de atención", "Datos inválidos" y "Servicio no disponible" (HU-003), "Este turno ya estaba cancelado", "Este turno ya pasó" y "Reserva no encontrada" (HU-004) y "No hay turnos para este día" (HU-005).
 
 ## 6. Fuera del MVP
 
@@ -129,6 +136,6 @@ Cada punto con su porqué:
 
 ### Preguntas abiertas
 
-Las reglas de "horario libre", concurrencia, acceso, enlace de cancelación y datos personales quedaron decididas en §5 (BR-01 a BR-24). Sigue abierta:
+Las reglas de "horario libre", concurrencia, acceso, enlace de cancelación y datos personales quedaron decididas en §5 (BR-01 a BR-31). Sigue abierta:
 
 - La métrica (§4) cuenta como intervención que Laura cree una cita, pero crearla a mano es un Should (§5, fila 7): en el MVP esas citas no quedan en el sistema y no se pueden contar.

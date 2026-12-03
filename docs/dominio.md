@@ -23,15 +23,15 @@ Las mismas palabras en el negocio, la spec y el código. En el código se usan e
 | Horario libre | Hora de inicio en la que al menos una empleada activa puede atender el turno completo, dentro del horario de atención y sin haber pasado. Se ofrece minuto a minuto (BR-10). | 10:01 |
 | Asignar empleada | Elegir la empleada cuando el cliente no elige: menos turnos en el día, luego en la semana, luego la que se agregó primero (BR-09). | Se asigna "Sofía" |
 | Orden de registro **(nuevo)** | El orden en que Laura agregó a las empleadas. Es el último desempate de BR-09 y el orden de la agenda (BR-19). | "Marta" = 1, "Sofía" = 2 |
-| Desactivar | Dejar de ofrecer un servicio o una empleada en reservas nuevas, sin borrar sus turnos (BR-17). | Desactivar "Tinte" |
+| Desactivar | Dejar de ofrecer un servicio o una empleada en reservas nuevas, sin borrar sus turnos (BR-17). Es definitivo (BR-28). | Desactivar "Tinte" |
 | Reasignar | Pasar los turnos futuros de una empleada desactivada a otra libre a esa hora (BR-17). | El turno de Ana pasa de "Marta" a "Sofía" |
 | Sin reasignar | Marca de la agenda para un turno de una empleada desactivada que no pudo pasar a otra. | "(sin reasignar)" |
-| Enlace de reserva | La dirección pública del negocio donde se reserva. Hay una por negocio. | — |
+| Enlace de reserva | La dirección pública del negocio donde se reserva. Hay una por negocio y la fija el administrador (BR-29). | `/r/peluqueria-laura` |
 | Enlace de la reserva | La dirección de un turno concreto, con su código, desde donde se cancela (BR-05, BR-20). Ojo: no confundir con "enlace de reserva". | — |
 | Código de la reserva **(nuevo)** | Valor aleatorio imposible de adivinar que identifica el enlace de la reserva (BR-05). | — |
 | Agenda del día | Los turnos de un día de todas las empleadas, ordenados por hora de inicio y orden de registro (BR-19). Abre en hoy (BR-24). | Agenda del 2 de diciembre |
 | Clave | Lo que usa la dueña para entrar (BR-04). | — |
-| Zona horaria del negocio | En la que se muestran y se guardan todas las horas (BR-08). | América/Bogotá (por confirmar, spec HU-001 pregunta 5) |
+| Zona horaria del negocio | En la que se muestran y se guardan todas las horas (BR-08). | America/Bogota, fija en el MVP (BR-27) |
 
 ## 2. Entidades y objetos de valor
 
@@ -52,7 +52,7 @@ Las mismas palabras en el negocio, la spec y el código. En el código se usan e
 |---|---|---|
 | `Duracion` | minutos | Mayor que 0 (BR-22) |
 | `Horario` | inicio, fin | El fin es inicio + duración; dos horarios se solapan si uno empieza antes de que termine el otro (BR-01) |
-| `Tramo` | apertura, cierre | — (horario inválido: spec HU-001 pregunta 1) |
+| `Tramo` | apertura, cierre | El cierre es posterior a la apertura (BR-25) |
 | `HorarioDeAtencion` | un `Tramo` o "cerrado" por cada día de lunes a domingo | Un solo tramo por día (BR-13) |
 | `Cliente` | nombre, teléfono | Nombre no vacío (BR-11) |
 | `Telefono` | número normalizado `+57` + 10 dígitos | 10 dígitos colombianos con o sin +57 (BR-11) |
@@ -62,7 +62,7 @@ Las mismas palabras en el negocio, la spec y el código. En el código se usan e
 
 | Agregado | Raíz | Contiene | Regla que protege |
 |---|---|---|---|
-| Configuración del negocio | `Negocio` | `Servicio`, `Empleada`, `HorarioDeAtencion` | Toda duración es mayor que 0; cada día tiene un solo tramo o está cerrado; el orden de registro de las empleadas no cambia. |
+| Configuración del negocio | `Negocio` | `Servicio`, `Empleada`, `HorarioDeAtencion` | Toda duración es mayor que 0; cada día tiene un solo tramo válido o está cerrado; el orden de registro de las empleadas no cambia. |
 | `Agenda` | `Agenda` del negocio | `Turno` | **Dos turnos reservados de la misma empleada no se solapan** (BR-01, BR-03). Además, un turno nuevo cae en el horario de atención (BR-07), no ha pasado (BR-02) y su empleada se asigna con BR-09. |
 
 - Los turnos no viven dentro del `Negocio`: cambiar la configuración (duración, horario, desactivar) no altera los turnos existentes (BR-18, BR-21). La `Agenda` solo lee la configuración vigente al reservar.

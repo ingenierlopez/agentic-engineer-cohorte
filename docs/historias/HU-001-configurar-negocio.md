@@ -20,7 +20,12 @@
 - Cambiar la duración de un servicio no cambia los turnos existentes (BR-18); la duración debe ser mayor que 0 (BR-22).
 - Cambiar el horario de atención no cambia los turnos existentes (BR-21).
 - No hay descanso entre citas (BR-01) ni anticipación mínima para reservar (BR-02).
-- Los horarios usan la zona horaria del negocio (BR-08).
+- Los horarios usan la zona horaria del negocio (BR-08), que en el MVP es America/Bogota (BR-27).
+- En un día abierto, el cierre va después de la apertura (BR-25).
+- Los nombres de servicios y empleadas no se validan (BR-26). Desactivar es definitivo: no se reactiva ni se renombra (BR-28).
+- El enlace de reserva es `/r/<nombre-corto>` y lo fija el administrador (BR-29).
+- Si no hay servicios ni empleadas activos, o todos los días están cerrados, el enlace no permite reservar (BR-30).
+- La duración no tiene tope (BR-31).
 - El orden en que Laura agrega a las empleadas es el último desempate al asignar un turno (BR-09).
 
 ## Criterios de aceptación
@@ -78,4 +83,16 @@ Escenario: Duración de 0 minutos
   Cuando intenta crear el servicio "Tinte" con duración de 0 minutos
   Entonces el servicio no se guarda
   Y se muestra el mensaje "Indica la duración del servicio"
+
+Escenario: Cierre antes de la apertura
+  Dado que Laura ya entró a su cuenta
+  Cuando configura el lunes con apertura a las 18:00 y cierre a las 09:00
+  Entonces el horario no se guarda
+  Y se muestra el mensaje "El cierre debe ser después de la apertura"
+
+Escenario: Negocio sin horarios disponibles
+  Dado que el negocio no tiene empleadas activas
+  Cuando Ana abre el enlace de reserva del negocio
+  Entonces no puede reservar
+  Y se muestra el mensaje "Este negocio aún no tiene horarios disponibles"
 ```
