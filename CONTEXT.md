@@ -7,11 +7,11 @@ Memoria del proyecto entre clases. El agente lee la sección **Estado actual** a
 | Campo | Valor |
 |---|---|
 | Producto | Turnos |
-| Clase en curso | 5 · Taller agéntico |
-| Última clase completada | 4 · Especificación y arquitectura |
+| Clase en curso | 6 · Construcción dirigida y calidad |
+| Última clase completada | 5 · Taller agéntico |
 | Fecha | 2026-12-02 |
-| Siguiente paso | Fusionar el PR #4 y construir HU-001 con TDD desde `specs/HU-001/spec.md` |
-| Progreso | 4 / 7 |
+| Siguiente paso | Fusionar el PR #5, abrir `clase-06-construccion-calidad`, escribir `specs/HU-002/spec.md` y construir HU-002 y HU-003 en paralelo |
+| Progreso | 5 / 7 |
 
 ---
 
@@ -28,6 +28,11 @@ Por defecto: Next.js + TypeScript, Vitest, Playwright, GitHub Actions, Docker, T
 ## Bitácora
 
 Entradas nuevas **arriba**. No se reescriben las anteriores.
+
+### Clase 5 · Taller agéntico · 2026-12-02
+- Entregable: harness completo (subagente `revisor` de solo lectura, skill `/cierre-de-clase`, hooks con 35 casos en verde que bloquean commits en `main`, MCP `playwright` conectado) y HU-001 construida con TDD: 17 tests en verde en `tests/unit/hu-001.test.ts` (uno por escenario Gherkin y 7 de reglas) y dominio en `src/dominio` (PR #5). La prueba de fuego (`<` → `<=` en el solapamiento) hace fallar los tests.
+- Decisiones: reglas BR-25 a BR-31 para cerrar las preguntas de HU-001; TDD en rojo → verde → revisión; del revisor se aplicaron solo los hallazgos altos (no hubo) y después se cubrieron los tres medios con tests; en la clase 6 se construyen en paralelo HU-002 (acceso) y HU-003 (reservar), las únicas sin dependencias pendientes. HU-002 solo crea archivos nuevos para no chocar con HU-003.
+- Pendiente: ADR 0002 de almacenamiento (bloquea la API de HU-002 y HU-003); spec de HU-002; decidir si la duración debe ser un número entero de minutos; el revisor ejecutó comandos que no se le pidieron (revisar `.claude/agents/revisor.md`); hallazgos bajos del revisor (contador global de ids de turno, `Negocio.desactivarEmpleada` pública).
 
 ### Clase 4 · Especificación y arquitectura · 2026-12-02
 - Entregable: specs vivas de HU-001 y HU-003 en `specs/`, `docs/dominio.md` (glosario, agregados `Negocio` y `Agenda`, eventos), `docs/arquitectura.md` (C4 niveles 1 y 2 en Mermaid), `docs/adr/0001-stack.md` y esqueleto Next.js que compila (PR #4).
