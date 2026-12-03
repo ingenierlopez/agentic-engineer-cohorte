@@ -127,7 +127,7 @@ export function normalizarTelefono(telefono: string): string | undefined {
 }
 
 /** "YYYY-MM-DDTHH:MM" de una fecha y hora que existen (descarta 2026-02-30 o 24:00). */
-function esFechaHoraValida(texto: string): boolean {
+export function esFechaHoraValida(texto: string): boolean {
   return /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(texto) && sumarMinutos(texto, 0) === texto;
 }
 

@@ -6,6 +6,7 @@ import {
   Negocio,
   crearTurno,
   enlaceDeLaReserva,
+  esFechaHoraValida,
   horariosOfrecidos,
   normalizarTelefono,
   reservarTurno,
@@ -446,6 +447,17 @@ describe("HU-003 · Reglas de la spec", () => {
     expect(agenda.turno(turno.id).fin).toBe("2026-12-02T10:30");
   });
 
+  it("Una fecha u hora que no existe son datos inválidos", () => {
+    const { negocio, corte } = negocioConfigurado();
+    expect(esFechaHoraValida("2026-12-02T10:00")).toBe(true);
+    for (const inicio of ["2026-02-30T10:00", "2026-12-02T24:00", "2026-12-02 10:00", "mañana"]) {
+      expect(esFechaHoraValida(inicio)).toBe(false);
+      expect(mensajeDeError(() => reservarTurno(negocio, new Agenda(), { servicioId: corte.id, inicio, ...ANA }, AHORA))).toBe(
+        "Datos inválidos",
+      );
+    }
+  });
+
   it("HU003-R12: el teléfono se normaliza a +57 y 10 dígitos", () => {
     expect(normalizarTelefono("3001234567")).toBe("+573001234567");
     expect(normalizarTelefono("+57 300 123 4567")).toBe("+573001234567");
@@ -453,6 +465,41 @@ describe("HU-003 · Reglas de la spec", () => {
     expect(normalizarTelefono("30012")).toBeUndefined();
     expect(normalizarTelefono("+1 3001234567")).toBeUndefined();
     expect(normalizarTelefono("300123456a")).toBeUndefined();
+  });
+});
+
+describe("HU-003 · Negocio leído del almacenamiento", () => {
+  it("Un negocio reconstruido conserva sus ids y se puede reservar en él", () => {
+    const negocio = Negocio.reconstruir({
+      nombre: "Peluquería de Laura",
+      horario: LUNES_A_SABADO_9_A_18,
+      servicios: [{ id: "s-corte", nombre: "Corte", duracionMinutos: 30, activo: true }],
+      empleadas: [
+        { id: "e-sofia", nombre: "Sofía", orden: 2, activa: true },
+        { id: "e-marta", nombre: "Marta", orden: 1, activa: true },
+      ],
+    });
+
+    const turno = reservarTurno(
+      negocio,
+      new Agenda(),
+      { servicioId: "s-corte", inicio: "2026-12-02T10:00", ...ANA },
+      AHORA,
+    );
+
+    expect(turno.servicioId).toBe("s-corte");
+    expect(turno.empleadaId).toBe("e-marta"); // empate total: la de menor orden de registro
+  });
+
+  it("Un horario inválido no se reconstruye", () => {
+    expect(() =>
+      Negocio.reconstruir({
+        nombre: "X",
+        horario: { ...LUNES_A_SABADO_9_A_18, lunes: { apertura: "18:00", cierre: "09:00" } },
+        servicios: [],
+        empleadas: [],
+      }),
+    ).toThrow("El cierre debe ser después de la apertura");
   });
 });
 

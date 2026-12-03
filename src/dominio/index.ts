@@ -6,6 +6,7 @@ export {
   desactivarEmpleada,
   enlaceDeLaReserva,
   enlaceDeReserva,
+  esFechaHoraValida,
   horariosOfrecidos,
   normalizarTelefono,
   reservarTurno,
