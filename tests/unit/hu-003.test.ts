@@ -447,6 +447,24 @@ describe("HU-003 · Reglas de la spec", () => {
     expect(agenda.turno(turno.id).fin).toBe("2026-12-02T10:30");
   });
 
+  it("Con varios errores se responde el primero en el orden de la spec §4", () => {
+    const { negocio, corte, marta } = negocioConfigurado();
+    const agenda = new Agenda(turnosDe(marta.id, corte.id, ["2026-12-02T10:00"]));
+    const rechazo = (solicitud: Partial<Parameters<typeof reservarTurno>[2]>, ahora = AHORA) =>
+      mensajeDeError(() =>
+        reservarTurno(negocio, agenda, { servicioId: corte.id, inicio: "2026-12-02T10:00", ...ANA, ...solicitud }, ahora),
+      );
+
+    // Teléfono inválido + servicio inexistente → datos primero.
+    expect(rechazo({ telefono: "30012", servicioId: "manicure" })).toBe("Datos inválidos");
+    // Servicio inexistente + domingo → servicio antes que horario de atención.
+    expect(rechazo({ servicioId: "manicure", inicio: "2026-12-06T10:00" })).toBe("Servicio no disponible");
+    // Domingo + ya pasó → horario de atención antes que pasado.
+    expect(rechazo({ inicio: "2026-12-06T10:00" }, "2026-12-07T08:00")).toBe("Fuera del horario de atención");
+    // Ya pasó + ocupado con Marta → pasado antes que ocupado.
+    expect(rechazo({ empleadaId: marta.id }, "2026-12-02T11:00")).toBe("Ese horario ya pasó");
+  });
+
   it("Una fecha u hora que no existe son datos inválidos", () => {
     const { negocio, corte } = negocioConfigurado();
     expect(esFechaHoraValida("2026-12-02T10:00")).toBe(true);

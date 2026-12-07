@@ -5,14 +5,15 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { exigirSesion } from "../sesion";
 import { CerrarSesion } from "../salir";
+import estilos from "../laura.module.css";
 
 type Props = { params: Promise<{ negocio: string }> };
 
 export default function Agenda({ params }: Props) {
   return (
-    <main>
+    <main className={`contenedor ${estilos.pagina}`}>
       <h1>Agenda de hoy</h1>
-      <Suspense fallback={<p>Comprobando acceso…</p>}>
+      <Suspense fallback={<p className="texto-suave">Comprobando acceso…</p>}>
         <Contenido params={params} />
       </Suspense>
     </main>
@@ -29,11 +30,16 @@ async function Contenido({ params }: Props) {
 
   return (
     <>
-      <p>{hoy}</p>
-      <nav>
-        <Link href={`/n/${encodeURIComponent(negocio)}/configuracion`}>Configuración del negocio</Link>
-      </nav>
-      <CerrarSesion negocio={negocio} />
+      <p className={estilos.fecha}>{hoy}</p>
+      <div className={`tarjeta ${estilos.vacio}`}>
+        <p className="texto-suave">Aquí verás los turnos del día.</p>
+      </div>
+      <div className={estilos.acciones}>
+        <nav>
+          <Link href={`/n/${encodeURIComponent(negocio)}/configuracion`}>Configuración del negocio</Link>
+        </nav>
+        <CerrarSesion negocio={negocio} />
+      </div>
     </>
   );
 }

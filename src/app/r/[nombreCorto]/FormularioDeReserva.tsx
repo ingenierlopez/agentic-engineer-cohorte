@@ -29,6 +29,7 @@ export function FormularioDeReserva({ nombreCorto, hoy, servicios, empleadas }: 
   const [nombre, setNombre] = useState("");
   const [telefono, setTelefono] = useState("");
   const [error, setError] = useState("");
+  const [errorDeHorarios, setErrorDeHorarios] = useState("");
   const [enviando, setEnviando] = useState(false);
   const [reservado, setReservado] = useState<TurnoReservado | null>(null);
   const [consulta, setConsulta] = useState(0);
@@ -38,12 +39,24 @@ export function FormularioDeReserva({ nombreCorto, hoy, servicios, empleadas }: 
     if (empleadaId) parametros.set("empleada", empleadaId);
     let vigente = true;
     fetch(`/api/negocios/${nombreCorto}/horarios?${parametros}`)
-      .then((r) => r.json())
-      .then((datos: { horarios?: string[] }) => {
+      .then(async (r) => {
+        const datos: { horarios?: string[]; error?: string } = await r.json();
+        if (!r.ok || !datos.horarios) throw new Error(datos.error);
+        return datos.horarios;
+      })
+      .then((libres) => {
         if (!vigente) return;
-        const libres = datos.horarios ?? [];
+        setErrorDeHorarios("");
         setHorarios(libres);
         setHora((actual) => (libres.includes(actual) ? actual : (libres[0] ?? "")));
+      })
+      .catch((e: unknown) => {
+        if (!vigente) return;
+        setHorarios([]);
+        setHora("");
+        setErrorDeHorarios(
+          e instanceof Error && e.message ? e.message : "No se pudieron cargar los horarios. Intenta de nuevo.",
+        );
       });
     return () => {
       vigente = false;
@@ -123,7 +136,7 @@ export function FormularioDeReserva({ nombreCorto, hoy, servicios, empleadas }: 
         Hora
         <select value={hora} required onChange={(e) => setHora(e.target.value)} disabled={!horarios?.length}>
           {horarios === null && <option value="">Cargando…</option>}
-          {horarios?.length === 0 && <option value="">No hay horarios libres ese día</option>}
+          {horarios?.length === 0 && !errorDeHorarios && <option value="">No hay horarios libres ese día</option>}
           {horarios?.map((h) => (
             <option key={h} value={h}>
               {h}
@@ -131,6 +144,11 @@ export function FormularioDeReserva({ nombreCorto, hoy, servicios, empleadas }: 
           ))}
         </select>
       </label>
+      {errorDeHorarios && (
+        <p className={estilos.error} role="alert">
+          {errorDeHorarios}
+        </p>
+      )}
 
       <label>
         Nombre
