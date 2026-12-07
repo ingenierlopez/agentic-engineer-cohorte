@@ -7,11 +7,11 @@ Memoria del proyecto entre clases. El agente lee la sección **Estado actual** a
 | Campo | Valor |
 |---|---|
 | Producto | Turnos |
-| Clase en curso | 6 · Construcción dirigida y calidad |
-| Última clase completada | 5 · Taller agéntico |
-| Fecha | 2026-12-02 |
-| Siguiente paso | Fusionar el PR #5, abrir `clase-06-construccion-calidad`, escribir `specs/HU-002/spec.md` y construir HU-002 y HU-003 en paralelo (cliente de PostgreSQL y migraciones se deciden en la primera de las dos que guarde datos) |
-| Progreso | 5 / 7 |
+| Clase en curso | 7 · Despliegue |
+| Última clase completada | 6 · Construcción dirigida y calidad |
+| Fecha | 2026-12-07 |
+| Siguiente paso | Fusionar el PR de cierre de la clase 6, abrir `clase-07-despliegue` y llevar `npm test` y `npx playwright test` al pipeline como puertas (hallazgo 4 del revisor) |
+| Progreso | 6 / 7 |
 
 ---
 
@@ -30,6 +30,16 @@ Por defecto: Next.js + TypeScript, Vitest, Playwright, GitHub Actions, Docker, T
 ## Bitácora
 
 Entradas nuevas **arriba**. No se reescriben las anteriores.
+
+### Clase 6 · Construcción dirigida y calidad · 2026-12-07
+- Entregable: HU-002 (acceso de Laura) y HU-003 (reservar un turno) construidas en paralelo con TDD, cada una en su worktree y su PR (#7, #8; mejoras en #10), fusionados por mí en la rama de la clase. Rediseño visual (#11) y E2E con Playwright del flujo principal, horario ocupado y acceso de Laura (#12). Revisión de PR con IA (`.github/workflows/revision-ia.yml`), comprobada con su comentario en el PR #15. `npm test` 84/84 y `npx playwright test` 3/3 en verde. Horas fuera de clase: 6.
+- Decisiones: PostgreSQL con Drizzle y migraciones solo al integrar en la rama de la clase ([ADR 0003](docs/adr/0003-cliente-postgres.md)); HU-002 y HU-003 en paralelo en worktrees; rediseño claro con acento violeta; el E2E usa su propia base `turnos_e2e` y el puerto 3100 para no tocar los datos de desarrollo; un solo revisor automático (`revision-ia.yml`), se quitó la revisión genérica de `/install-github-app` (PR #14). "Reservar y verlo en la agenda" espera a HU-005.
+- Pendiente (hallazgos del revisor de IA en el PR #15, sin verificar):
+  1. El E2E de horario ocupado no cubre la carrera real: el rechazo sale del dominio y la restricción `EXCLUDE` aún no se aplica en el esquema.
+  2. `FormularioDeReserva.tsx` puede mostrar el mensaje técnico si la API de horarios no responde JSON.
+  3. El aviso de horarios que no cargan y el rediseño visual no están en ninguna spec.
+  4. El E2E no corre en CI: los resultados solo se verificaron en local (clase 7).
+- Limpieza: quitar los worktrees `turnos-hu002` y `turnos-hu003`, y la rama local `chore/quitar-revision-generica`.
 
 ### Clase 5 · Taller agéntico · 2026-12-02
 - Entregable: harness completo (subagente `revisor` de solo lectura, skill `/cierre-de-clase`, hooks con 35 casos en verde que bloquean commits en `main`, MCP `playwright` conectado) y HU-001 construida con TDD: 19 tests en verde en `tests/unit/hu-001.test.ts` (uno por cada uno de los 10 escenarios Gherkin y 9 de reglas) y dominio en `src/dominio` (PR #5). La prueba de fuego (`<` → `<=` en el solapamiento) hace fallar los tests. ADR 0002 de almacenamiento.
