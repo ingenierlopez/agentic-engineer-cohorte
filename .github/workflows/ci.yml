@@ -1,0 +1,45 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  calidad:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+  e2e:
+    needs: calidad
+    runs-on: ubuntu-latest
+    # El E2E necesita Postgres: tests/e2e/preparar.ts crea la base turnos_e2e en localhost:5432.
+    # Mismas credenciales de desarrollo que compose.yaml.
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: turnos
+          POSTGRES_PASSWORD: turnos
+          POSTGRES_DB: turnos
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U turnos"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test
