@@ -3,6 +3,6 @@ node_modules
 .git
 .env*
 infra/.terraform
-*.tfstate*
+**/*.tfstate*
 test-results
 playwright-report
